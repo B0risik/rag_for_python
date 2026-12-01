@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="7. Input and Output" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://docs.python.org/3/tutorial/inputoutput.html" />
+<meta property="og:site_name" content="Python documentation" />
+<meta property="og:description" content="Есть несколько способов представить вывод программы. Данные могут быть напечатаны в удобочитаемом для человека виде или записаны в файл для дальнейшего использования. В этой главе рассматриваются р..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="https://docs.python.org/3.12/ru/_images/social_previews/summary_tutorial_inputoutput_4e7dfe63.png" />
+<meta property="og:image:alt" content="Есть несколько способов представить вывод программы. Данные могут быть напечатаны в удобочитаемом для человека виде или записаны в файл для дальнейшего использования. В этой главе рассматриваются р..." />
+<meta name="description" content="Есть несколько способов представить вывод программы. Данные могут быть напечатаны в удобочитаемом для человека виде или записаны в файл для дальнейшего использования. В этой главе рассматриваются р..." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#3776ab">
+
+    <title>7. Input and Output &#8212; документация Python 3.12.16</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=234b1a7c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=48df1187" />
+    <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=0fc419ee" />
+    
+    <script src="../_static/documentation_options.js?v=e412e96b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    
+    <script src="../_static/sidebar.js"></script>
+    
+    <link rel="search" type="application/opensearchdescription+xml"
+          title="Поиск в документе «документация Python 3.12.16»"
+          href="../_static/opensearch.xml"/>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторское право" href="../copyright.html" />
+    <link rel="next" title="8. Ошибки и исключения" href="errors.html" />
+    <link rel="prev" title="6. Модули" href="modules.html" />
+    
+      
+      <script defer data-domain="docs.python.org" src="https://analytics.python.org/js/script.outbound-links.js"></script>
+      
+      <link rel="canonical" href="https://docs.python.org/3/tutorial/inputoutput.html">
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+<link rel="stylesheet" href="../_static/pydoctheme_dark.css" media="(prefers-color-scheme: dark)" id="pydoctheme_dark_css">
+    <link rel="shortcut icon" type="image/png" href="../_static/py.svg">
+            <script type="text/javascript" src="../_static/copybutton.js"></script>
+            <script type="text/javascript" src="../_static/menu.js"></script>
+            <script type="text/javascript" src="../_static/search-focus.js"></script>
+            <script type="text/javascript" src="../_static/themetoggle.js"></script> 
+            <script type="text/javascript" src="../_static/rtd_switcher.js"></script>
+            <meta name="readthedocs-addons-api-version" content="1">
+
+  </head>
+<body>
+<div class="mobile-nav">
+    <input type="checkbox" id="menuToggler" class="toggler__input" aria-controls="navigation"
+           aria-pressed="false" aria-expanded="false" role="button" aria-label="Меню">
+    <nav class="nav-content" role="navigation">
+        <label for="menuToggler" class="toggler__label">
+            <span></span>
+        </label>
+        <span class="nav-items-wrapper">
+            <a href="https://www.python.org/" class="nav-logo">
+                <img src="../_static/py.svg" alt="Python logo">
+            </a>
+            <span class="version_switcher_placeholder"></span>
+            <form role="search" class="search" action="../search.html" method="get">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" class="search-icon">
+                    <path fill-rule="nonzero" fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+                </svg>
+                <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q">
+                <input type="submit" value="Поиск">
+            </form>
+        </span>
+    </nav>
+    <div class="menu-wrapper">
+        <nav class="menu" role="navigation" aria-label="main navigation">
+            <div class="language_switcher_placeholder"></div>
+            
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label>
+  <div>
+    <h3><a href="../contents.html">Оглавление</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">7. Input and Output</a><ul>
+<li><a class="reference internal" href="#fancier-output-formatting">7.1. Fancier Output Formatting</a><ul>
+<li><a class="reference internal" href="#formatted-string-literals">7.1.1. Formatted String Literals</a></li>
+<li><a class="reference internal" href="#the-string-format-method">7.1.2. The String format() Method</a></li>
+<li><a class="reference internal" href="#manual-string-formatting">7.1.3. Manual String Formatting</a></li>
+<li><a class="reference internal" href="#old-string-formatting">7.1.4. Старое форматирование строк</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reading-and-writing-files">7.2. Reading and Writing Files</a><ul>
+<li><a class="reference internal" href="#methods-of-file-objects">7.2.1. Methods of File Objects</a></li>
+<li><a class="reference internal" href="#saving-structured-data-with-json">7.2.2. Сохранение структурированных данных с <code class="xref py py-mod docutils literal notranslate"><span class="pre">json</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Предыдущий раздел</h4>
+    <p class="topless"><a href="modules.html"
+                          title="предыдущая глава"><span class="section-number">6. </span>Модули</a></p>
+  </div>
+  <div>
+    <h4>Следующий раздел</h4>
+    <p class="topless"><a href="errors.html"
+                          title="следующая глава"><span class="section-number">8. </span>Ошибки и исключения</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Эта страница</h3>
+    <ul class="this-page-menu">
+      <li><a href="../bugs.html">Report a Bug</a></li>
+      <li>
+        <a href="https://github.com/python/cpython/blob/main/Doc/tutorial/inputoutput.rst"
+            rel="nofollow">Исходный текст
+        </a>
+      </li>
+    </ul>
+  </div>
+        </nav>
+    </div>
+</div>
+
+  
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Навигация</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Алфавитный указатель"
+             accesskey="I">указатель</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Содержание модулей Python"
+             >модули</a> |</li>
+        <li class="right" >
+          <a href="errors.html" title="8. Ошибки и исключения"
+             accesskey="N">вперёд</a> |</li>
+        <li class="right" >
+          <a href="modules.html" title="6. Модули"
+             accesskey="P">назад</a> |</li>
+
+          <li class="root-icon"><img src="../_static/py.svg" alt="Python logo" style="vertical-align: middle; margin-top: -1px"></li>
+          <li><a href="https://www.python.org/">Python</a> &#187;</li>
+          <li class="switchers">
+            <div class="language_switcher_placeholder"></div>
+            <div class="version_switcher_placeholder"></div>
+          </li>
+          <li>
+              
+          </li>
+    <li id="cpython-language-and-version">
+      <a href="../index.html">3.12.16 Documentation</a> &#187;
+    </li>
+
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Руководство по Python</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">7. </span>Input and Output</a></li>
+                <li class="right">
+                    
+
+    <div class="inline-search" role="search">
+        <form class="inline-search" action="../search.html" method="get">
+          <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q" id="search-box">
+          <input type="submit" value="Поиск">
+        </form>
+    </div>
+                     |
+                </li>
+            <li class="right">
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label> |</li>
+            
+      </ul>
+    </div>    
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="input-and-output">
+<span id="tut-io"></span><h1 class="untranslated"><span class="section-number">7. </span>Input and Output<a class="headerlink" href="#input-and-output" title="Ссылка на этот заголовок">¶</a></h1>
+<p class="translated">Есть несколько способов представить вывод программы. Данные могут быть напечатаны в удобочитаемом для человека виде или записаны в файл для дальнейшего использования. В этой главе рассматриваются разные возможности ввода и вывода.</p>
+<section id="fancier-output-formatting">
+<span id="tut-formatting"></span><h2 class="untranslated"><span class="section-number">7.1. </span>Fancier Output Formatting<a class="headerlink" href="#fancier-output-formatting" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">До сих пор мы встречались с двумя способами вывода значений: <em>инструкциями выражений</em> и функцией <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code></a>. (Третий способ — использование метода <a class="reference internal" href="../library/io.html#io.TextIOBase.write" title="io.TextIOBase.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a> объектов файлов; на стандартный выходной файл можно ссылаться как на <code class="docutils literal notranslate"><span class="pre">sys.stdout</span></code>. См. Справочник по библиотеке для получения дополнительной информации об этом.)</p>
+<p class="translated">Часто вам захочется иметь больше контроля над выводом, а не просто выводить значения, разделённые пробелами. Существует несколько способов форматировать вывод.</p>
+<ul>
+<li><p class="translated">Чтобы использовать <a class="reference internal" href="#tut-f-strings"><span class="std std-ref">форматированные строковые литералы</span></a>, поставьте <code class="docutils literal notranslate"><span class="pre">f</span></code> или <code class="docutils literal notranslate"><span class="pre">F</span></code> перед открывающей одинарной или тройной кавычкой у строкового литерала. Внутри такой строки можно писать выражение Python между символами <code class="docutils literal notranslate"><span class="pre">{</span></code> и <code class="docutils literal notranslate"><span class="pre">}</span></code>. Оно может содержать переменные и другие литералы.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">year</span> <span class="o">=</span> <span class="mi">2016</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">event</span> <span class="o">=</span> <span class="s1">'Референдум'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="sa">f</span><span class="s1">'Результаты </span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1">'</span>
+<span class="go">'Результаты Референдум 2016'</span>
+</pre></div>
+</div>
+</li>
+<li><p class="translated">Метод строк <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.format()</span></code></a> требует больше ручной работы. Вы по-прежнему будете использовать <code class="docutils literal notranslate"><span class="pre">{</span></code> и <code class="docutils literal notranslate"><span class="pre">}</span></code>, для обозначения места подстановки значения, и сможете предоставить подробные директивы форматирования, но вам также необходимо будет предоставить сами данные для форматирования. В следующем блоке кода приведены два примера форматирования переменных:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">yes_votes</span> <span class="o">=</span> <span class="mi">42_572_654</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">total_votes</span> <span class="o">=</span> <span class="mi">85_705_149</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">percentage</span> <span class="o">=</span> <span class="n">yes_votes</span> <span class="o">/</span> <span class="n">total_votes</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'</span><span class="si">{:-9}</span><span class="s1"> голосов ЗА </span><span class="si">{:2.2%}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">yes_votes</span><span class="p">,</span> <span class="n">percentage</span><span class="p">)</span>
+<span class="go">' 42572654 голосов ЗА 49.67%'</span>
+</pre></div>
+</div>
+<p class="translated">Обратите внимание, что <code class="docutils literal notranslate"><span class="pre">yes_votes</span></code> дополняется пробелами и знаком минус только для отрицательных чисел. В примере также выводится <code class="docutils literal notranslate"><span class="pre">percentage</span></code>, умноженный на 100, с двумя десятичными знаками, за которыми следует знак процента (подробности см. в <a class="reference internal" href="../library/string.html#formatspec"><span class="std std-ref">Format Specification Mini-Language</span></a>).</p>
+</li>
+<li><p class="translated">Наконец, вы можете полностью самостоятельно управлять строками, используя срезы и операции конкатенации, чтобы создавать любой желаемый формат. У строкового типа есть методы, которые выполняют полезные операции для дополнения строк до заданной ширины столбца.</p></li>
+</ul>
+<p class="translated">Когда вам не нужно продвинутое форматирование вывода, а просто требуется быстро отобразить несколько переменных для отладки, вы можете преобразовать любое значение в строку с помощью функций <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate"><span class="pre">repr()</span></code></a> или <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate"><span class="pre">str()</span></code></a>.</p>
+<p class="translated">Функция <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate"><span class="pre">str()</span></code></a> предназначена для получения представлений значений, удобных для чтения человеком, тогда как <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate"><span class="pre">repr()</span></code></a> предназначена для создания представлений, которые понимает интерпретатор (или которые вызовут <a class="reference internal" href="../library/exceptions.html#SyntaxError" title="SyntaxError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">SyntaxError</span></code></a>, если эквивалентного синтаксиса нет). Для объектов без специального представления для людей, функция <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate"><span class="pre">str()</span></code></a> вернёт то же значение, что <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate"><span class="pre">repr()</span></code></a>. Многие значения, такие как числа или структуры вроде списков и словарей, имеют одинаковое представление в обоих вариантах. У строк, однако, есть два различных представления.</p>
+<p class="translated">Несколько примеров:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'Привет, мир.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">'Привет, мир.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">"'Привет, мир.'"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">7</span><span class="p">)</span>
+<span class="go">'0.14285714285714285'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">*</span> <span class="mf">3.25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="mi">200</span> <span class="o">*</span> <span class="mi">200</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'Значение x равно '</span> <span class="o">+</span> <span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="s1">', и y равно '</span> <span class="o">+</span> <span class="nb">repr</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'...'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">Значение x равно 32.5, и y равно 40000...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># repr() для строки добавляет кавычки и обратные слеши</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hello</span> <span class="o">=</span> <span class="s1">'привет, мир</span><span class="se">\n</span><span class="s1">'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hellos</span> <span class="o">=</span> <span class="nb">repr</span><span class="p">(</span><span class="n">hello</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">hellos</span><span class="p">)</span>
+<span class="go">'привет, мир\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Аргументов repr() может быть любой объект Python:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="p">(</span><span class="s1">'спам'</span><span class="p">,</span> <span class="s1">'яйца'</span><span class="p">)))</span>
+<span class="go">"(32.5, 40000, ('спам', 'яйца'))"</span>
+</pre></div>
+</div>
+<p class="untranslated">The <a class="reference internal" href="../library/string.html#module-string" title="string: Common string operations."><code class="xref py py-mod docutils literal notranslate"><span class="pre">string</span></code></a> module contains a <a class="reference internal" href="../library/string.html#string.Template" title="string.Template"><code class="xref py py-class docutils literal notranslate"><span class="pre">Template</span></code></a> class that offers
+yet another way to substitute values into strings, using placeholders like
+<code class="docutils literal notranslate"><span class="pre">$x</span></code> and replacing them with values from a dictionary, but offers much less
+control of the formatting.</p>
+<section id="formatted-string-literals">
+<span id="tut-f-strings"></span><span id="index-0"></span><h3 class="untranslated"><span class="section-number">7.1.1. </span>Formatted String Literals<a class="headerlink" href="#formatted-string-literals" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated"><a class="reference internal" href="../reference/lexical_analysis.html#f-strings"><span class="std std-ref">Форматированные строковые литералы</span></a> (также называемые f-строками) позволяют включать значения любых выражений Python в строку, предваряя её <code class="docutils literal notranslate"><span class="pre">f</span></code> или <code class="docutils literal notranslate"><span class="pre">F</span></code> и записывая выражение как <code class="docutils literal notranslate"><span class="pre">{expression}</span></code>.</p>
+<p class="translated">За выражением может следовать необязательный спецификатор формата. Он позволяет точнее контролировать, как именно значение будет отформатировано. Например, так можно округлить число π до трёх десятичных цифр в дробной части:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Значение π приблизительно равно </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+<span class="go">Значение π приблизительно равно 3.142.</span>
+</pre></div>
+</div>
+<p class="translated">Передача целое числа после <code class="docutils literal notranslate"><span class="pre">':'</span></code> задаёт минимальную ширину этого поля в символах. Это полезно для выравнивания столбцов.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Шоэрд'</span><span class="p">:</span> <span class="mi">4127</span><span class="p">,</span> <span class="s1">'Джек'</span><span class="p">:</span> <span class="mi">4098</span><span class="p">,</span> <span class="s1">'Дкаб'</span><span class="p">:</span> <span class="mi">7678</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">phone</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s1">10</span><span class="si">}</span><span class="s1"> ==&gt; </span><span class="si">{</span><span class="n">phone</span><span class="si">:</span><span class="s1">10d</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Шоэрд      ==&gt;       4127</span>
+<span class="go">Джек       ==&gt;       4098</span>
+<span class="go">Дкаб       ==&gt;       7678</span>
+</pre></div>
+</div>
+<p class="translated">Другие модификаторы преобразуют значение перед форматированием. <code class="docutils literal notranslate"><span class="pre">'!a'</span></code> применяет <a class="reference internal" href="../library/functions.html#ascii" title="ascii"><code class="xref py py-func docutils literal notranslate"><span class="pre">ascii()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">'!s'</span></code> применяет <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-func docutils literal notranslate"><span class="pre">str()</span></code></a>, а <code class="docutils literal notranslate"><span class="pre">'!r'</span></code> применяет <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate"><span class="pre">repr()</span></code></a> к значению:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">animals</span> <span class="o">=</span> <span class="s1">'угри'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Весь мой экраноплан захватили </span><span class="si">{</span><span class="n">animals</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+<span class="go">Весь мой экраноплан захватили угри.</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Весь мой экраноплан захватили </span><span class="si">{</span><span class="n">animals</span><span class="si">!r}</span><span class="s1">.'</span><span class="p">)</span>
+<span class="go">Весь мой экраноплан захватили 'угри'.</span>
+</pre></div>
+</div>
+<p class="translated">Спецификатор <code class="docutils literal notranslate"><span class="pre">=</span></code> может быть использован для расширения выражения до текста самого выражения, знака равенства и представления вычисленного выражения.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bugs</span> <span class="o">=</span> <span class="s1">'roaches'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">count</span> <span class="o">=</span> <span class="mi">13</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">area</span> <span class="o">=</span> <span class="s1">'living room'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Debugging </span><span class="si">{</span><span class="n">bugs</span><span class="si">=}</span><span class="s1"> </span><span class="si">{</span><span class="n">count</span><span class="si">=}</span><span class="s1"> </span><span class="si">{</span><span class="n">area</span><span class="si">=}</span><span class="s1">'</span><span class="p">)</span>
+<span class="go">Debugging bugs='roaches' count=13 area='living room'</span>
+</pre></div>
+</div>
+<p class="translated">См. <a class="reference internal" href="../whatsnew/3.8.html#bpo-36817-whatsnew"><span class="std std-ref">самодокументирующиеся выражения</span></a> для получения дополнительной информации о спецификаторе <code class="docutils literal notranslate"><span class="pre">=</span></code>. Для ссылки на эти спецификации формата см. руководство по <a class="reference internal" href="../library/string.html#formatspec"><span class="std std-ref">Format Specification Mini-Language</span></a>.</p>
+</section>
+<section id="the-string-format-method">
+<span id="tut-string-format"></span><h3 class="untranslated"><span class="section-number">7.1.2. </span>The String format() Method<a class="headerlink" href="#the-string-format-method" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Простое использование метода <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.format()</span></code></a> выглядит так:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Мы — те </span><span class="si">{}</span><span class="s1">, кто говорит "</span><span class="si">{}</span><span class="s1">!"'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'рыцари'</span><span class="p">,</span> <span class="s1">'Нет'</span><span class="p">))</span>
+<span class="go">Мы — те рыцари, кто говорит "Нет!"</span>
+</pre></div>
+</div>
+<p class="translated">Фигурные скобки и символы внутри них (называемые форматными полями) заменяются объектами, которые были переданы в метод <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.format()</span></code></a>. Число в скобках может использоваться для ссылки на позицию объекта, переданного в метод <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.format()</span></code></a>.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{0}</span><span class="s1"> и </span><span class="si">{1}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'спам'</span><span class="p">,</span> <span class="s1">'яйца'</span><span class="p">))</span>
+<span class="go">спам и яйца</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{1}</span><span class="s1"> и </span><span class="si">{0}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'спам'</span><span class="p">,</span> <span class="s1">'яйца'</span><span class="p">))</span>
+<span class="go">яйца и спам</span>
+</pre></div>
+</div>
+<p class="translated">Если в метод <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.format()</span></code></a> переданы именованные аргументы, их значения можно использовать по имени.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Этот </span><span class="si">{food}</span><span class="s1"> просто </span><span class="si">{adjective}</span><span class="s1">.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+<span class="gp">... </span>      <span class="n">food</span><span class="o">=</span><span class="s1">'спам'</span><span class="p">,</span> <span class="n">adjective</span><span class="o">=</span><span class="s1">'абсолютно ужасен'</span><span class="p">))</span>
+<span class="go">Этот спам просто абсолютно ужасен.</span>
+</pre></div>
+</div>
+<p class="translated">Позиционные и именованные аргументы могут быть использованы вместе произвольным образом:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'В истории оказались </span><span class="si">{0}</span><span class="s1">, </span><span class="si">{1}</span><span class="s1"> и </span><span class="si">{other}</span><span class="s1">.'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">'Билл'</span><span class="p">,</span> <span class="s1">'Мэнфред'</span><span class="p">,</span>
+<span class="gp">... </span>                                                   <span class="n">other</span><span class="o">=</span><span class="s1">'Георг'</span><span class="p">))</span>
+<span class="go">В истории оказались Билл, Мэнфред и Георг.</span>
+</pre></div>
+</div>
+<p class="translated">Если у вас очень длинная форматная строка, которую не хочется разбивать, можно ссылаться на переменные, используемые в форматировании, по имени вместо позиции. Для этого достаточно передать словарь и использовать квадратные скобки <code class="docutils literal notranslate"><span class="pre">'[]'</span></code> для доступа по ключам.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Шоэрд'</span><span class="p">:</span> <span class="mi">4127</span><span class="p">,</span> <span class="s1">'Джэк'</span><span class="p">:</span> <span class="mi">4098</span><span class="p">,</span> <span class="s1">'Дкаб'</span><span class="p">:</span> <span class="mi">8637678</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Джэк: </span><span class="si">{0[Джэк]:d}</span><span class="s1">; Шоэрд: </span><span class="si">{0[Шоэрд]:d}</span><span class="s1">; '</span>
+<span class="gp">... </span>      <span class="s1">'Дкаб: </span><span class="si">{0[Дкаб]:d}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">table</span><span class="p">))</span>
+<span class="go">Джэк: 4098; Шоэрд: 4127; Дкаб: 8637678</span>
+</pre></div>
+</div>
+<p class="translated">Это также можно сделать, передавая словарь <code class="docutils literal notranslate"><span class="pre">table</span></code> в качестве именованных аргументов с помощью нотации <code class="docutils literal notranslate"><span class="pre">**</span></code>.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Шоэрд'</span><span class="p">:</span> <span class="mi">4127</span><span class="p">,</span> <span class="s1">'Джэк'</span><span class="p">:</span> <span class="mi">4098</span><span class="p">,</span> <span class="s1">'Дкаб'</span><span class="p">:</span> <span class="mi">8637678</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Джэк: </span><span class="si">{Джэк:d}</span><span class="s1">; Шоэрд: </span><span class="si">{Шоэрд:d}</span><span class="s1">; Дкаб: </span><span class="si">{Дкаб:d}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">table</span><span class="p">))</span>
+<span class="go">Джэк: 4098; Шоэрд: 4127; Дкаб: 8637678</span>
+</pre></div>
+</div>
+<p class="translated">Особенно удобно это сочетать со встроенной функцией <a class="reference internal" href="../library/functions.html#vars" title="vars"><code class="xref py py-func docutils literal notranslate"><span class="pre">vars()</span></code></a>, которая возвращает словарь, содержащий все локальные переменные:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">message</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s1">: '</span> <span class="o">+</span> <span class="s1">'{'</span> <span class="o">+</span> <span class="n">k</span> <span class="o">+</span><span class="s1">'};'</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">keys</span><span class="p">()])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">table</span><span class="p">))</span>
+<span class="go">__name__: __main__; __doc__: None; __package__: None; __loader__: ...</span>
+</pre></div>
+</div>
+<p class="translated">В качестве примера следующие строки выводят аккуратно выровненные колонки с целыми числами, их квадратами и кубами:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{0:2d}</span><span class="s1"> </span><span class="si">{1:3d}</span><span class="s1"> </span><span class="si">{2:4d}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="go"> 1   1    1</span>
+<span class="go"> 2   4    8</span>
+<span class="go"> 3   9   27</span>
+<span class="go"> 4  16   64</span>
+<span class="go"> 5  25  125</span>
+<span class="go"> 6  36  216</span>
+<span class="go"> 7  49  343</span>
+<span class="go"> 8  64  512</span>
+<span class="go"> 9  81  729</span>
+<span class="go">10 100 1000</span>
+</pre></div>
+</div>
+<p class="translated">Для полного обзова форматиорвания строк с помощью <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.format()</span></code></a> смотрите <a class="reference internal" href="../library/string.html#formatstrings"><span class="std std-ref">Format String Syntax</span></a>.</p>
+</section>
+<section id="manual-string-formatting">
+<h3 class="untranslated"><span class="section-number">7.1.3. </span>Manual String Formatting<a class="headerlink" href="#manual-string-formatting" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Ту же таблицу из квадратов и кубов можно было отформатировать вручную:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="c1"># Обратите внимание на использование 'end' в предыдущей строке</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="go"> 1   1    1</span>
+<span class="go"> 2   4    8</span>
+<span class="go"> 3   9   27</span>
+<span class="go"> 4  16   64</span>
+<span class="go"> 5  25  125</span>
+<span class="go"> 6  36  216</span>
+<span class="go"> 7  49  343</span>
+<span class="go"> 8  64  512</span>
+<span class="go"> 9  81  729</span>
+<span class="go">10 100 1000</span>
+</pre></div>
+</div>
+<p class="translated">(Заметьте, что пробелы между столбцами были добавлены функцией <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code></a> как разделители между аргументами.)</p>
+<p class="translated">Метод строк <a class="reference internal" href="../library/stdtypes.html#str.rjust" title="str.rjust"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.rjust()</span></code></a> выравнивает строку по правому краю до заданной ширины, добавляя пробелы в начало. Существуют аналогичные методы <a class="reference internal" href="../library/stdtypes.html#str.ljust" title="str.ljust"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.ljust()</span></code></a> и <a class="reference internal" href="../library/stdtypes.html#str.center" title="str.center"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.center()</span></code></a>. Эти методы ничего не выводят, а возвращают новую строку. Если данная строка слишком длинная, они не обрежут её, а вернут как есть. Это нарушит выравнивание колонок, но обычно это лучше, чем искажать значение. (Если вам хочется обрезать строку, всегда можно использовать срез: <code class="docutils literal notranslate"><span class="pre">x.ljust(n)[:n]</span></code>.)</p>
+<p class="translated">Есть ещё один метод, <a class="reference internal" href="../library/stdtypes.html#str.zfill" title="str.zfill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.zfill()</span></code></a>, который заполняет числовую строку слева нулями. Он учитывает знаки плюс и минус:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'12'</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">'00012'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'-3.14'</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="go">'-003.14'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'3.14159265359'</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="go">'3.14159265359'</span>
+</pre></div>
+</div>
+</section>
+<section id="old-string-formatting">
+<h3 class="translated"><span class="section-number">7.1.4. </span>Старое форматирование строк<a class="headerlink" href="#old-string-formatting" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Оператор % (по модулю) также можно использовать для форматирования строк. В выражении <code class="docutils literal notranslate"><span class="pre">format</span> <span class="pre">%</span> <span class="pre">values</span></code> (где <em>format</em> — это строка), спецификаторы преобразования <code class="docutils literal notranslate"><span class="pre">%</span></code> в <em>format</em> заменяются нулём или несколькими элементами <em>values</em>. Эта операция широко известна как строковая интерполяция. Например:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Значение π приблизительно равно </span><span class="si">%5.3f</span><span class="s1">.'</span> <span class="o">%</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="go">Значение π приблизительно равно 3.142.</span>
+</pre></div>
+</div>
+<p class="translated">Больше информации можно найти в разделе <a class="reference internal" href="../library/stdtypes.html#old-string-formatting"><span class="std std-ref">printf-style String Formatting</span></a>.</p>
+</section>
+</section>
+<section id="reading-and-writing-files">
+<span id="tut-files"></span><h2 class="untranslated"><span class="section-number">7.2. </span>Reading and Writing Files<a class="headerlink" href="#reading-and-writing-files" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="untranslated" id="index-1"><a class="reference internal" href="../library/functions.html#open" title="open"><code class="xref py py-func docutils literal notranslate"><span class="pre">open()</span></code></a> returns a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>, and is most commonly used with
+two positional arguments and one keyword argument:
+<code class="docutils literal notranslate"><span class="pre">open(filename,</span> <span class="pre">mode,</span> <span class="pre">encoding=None)</span></code></p>
+<div class="untranslated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'workfile'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Первый аргумент — строка, содержащая имя файла. Второй аргумент — строка, содержащая несколько символов, которые описывают, каким образом файл будет использован. <em>mode</em> может быть <code class="docutils literal notranslate"><span class="pre">'r'</span></code> для чтения (от английского <em>read</em>), <code class="docutils literal notranslate"><span class="pre">'w'</span></code> для записи (от английского <em>write</em>) (существующий файл с этим именем будет удалён), и <code class="docutils literal notranslate"><span class="pre">'a'</span></code> для добавления информации в конец файла (от английского <em>append</em>). <code class="docutils literal notranslate"><span class="pre">r+</span></code> открывает файл для чтения и записи одновременно. Аргумент <em>mode</em> необязательный, если режим не указан, он считается равным <code class="docutils literal notranslate"><span class="pre">'r'</span></code>.</p>
+<p class="untranslated">Normally, files are opened in <em class="dfn">text mode</em>, that means, you read and write
+strings from and to the file, which are encoded in a specific <em>encoding</em>.
+If <em>encoding</em> is not specified, the default is platform dependent
+(see <a class="reference internal" href="../library/functions.html#open" title="open"><code class="xref py py-func docutils literal notranslate"><span class="pre">open()</span></code></a>).
+Because UTF-8 is the modern de-facto standard, <code class="docutils literal notranslate"><span class="pre">encoding=&quot;utf-8&quot;</span></code> is
+recommended unless you know that you need to use a different encoding.
+Appending a <code class="docutils literal notranslate"><span class="pre">'b'</span></code> to the mode opens the file in <em class="dfn">binary mode</em>.
+Binary mode data is read and written as <a class="reference internal" href="../library/stdtypes.html#bytes" title="bytes"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code></a> objects.
+You can not specify <em>encoding</em> when opening file in binary mode.</p>
+<p class="translated">В текстовом режиме поведение по умолчанию — преобразовывать специфичные для платформы окончания строк (<code class="docutils literal notranslate"><span class="pre">\n</span></code> на Unix, <code class="docutils literal notranslate"><span class="pre">\r\n</span></code> на Windows) в просто <code class="docutils literal notranslate"><span class="pre">\n</span></code>. При записи в текстовом режиме происходит обратное — <code class="docutils literal notranslate"><span class="pre">\n</span></code> превращаются в специфичные для платформы окончания строк. Такие изменения подходят для текстовых файлов, но испортят двоичные данные, например, <code class="file docutils literal notranslate"><span class="pre">JPEG</span></code> или <code class="file docutils literal notranslate"><span class="pre">EXE</span></code>. Будьте осторожны и используйте только двоичный режим при чтении и записи таких файлов.</p>
+<p class="translated">При работе с файлами использование конструкции <a class="reference internal" href="../reference/compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">with</span></code></a> — хорошая практика. Преимущество в том, что файл точно будет закрыт после того, как его обработка завершена, даже если в какой-то момент было порождено исключение. Также код, использующий <code class="xref std std-keyword docutils literal notranslate"><span class="pre">with</span></code>, получается короче, чем эквивалентные блоки <a class="reference internal" href="../reference/compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">try</span></code></a>-<a class="reference internal" href="../reference/compound_stmts.html#finally"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code></a></p>
+<div class="untranslated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'workfile'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">read_data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># We can check that the file has been automatically closed.</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">closed</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p class="translated">Если вы не используете конструкцию <a class="reference internal" href="../reference/compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">with</span></code></a>, вам придётся вызвать <code class="docutils literal notranslate"><span class="pre">f.close()</span></code>, чтобы закрыть файл и вернуть системные ресурсы, которые он использовал.</p>
+<div class="admonition warning">
+<p class="admonition-title">Предупреждение</p>
+<p class="translated">Вызов <code class="docutils literal notranslate"><span class="pre">f.write()</span></code> без использования конструкции <code class="xref std std-keyword docutils literal notranslate"><span class="pre">with</span></code> или без вызова <code class="docutils literal notranslate"><span class="pre">f.close()</span></code> <strong>может</strong> привести к тому, что данные, переданные в <code class="docutils literal notranslate"><span class="pre">f.write()</span></code>, будут записаны на диск не полностью, даже если программа завершится успешно.</p>
+</div>
+<p class="translated">После того, как файловый объект закрыт — либо с помощью инструкции <a class="reference internal" href="../reference/compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">with</span></code></a>, либо с помощью вызова <code class="docutils literal notranslate"><span class="pre">f.close()</span></code> — любая попытка использовать его автоматически завершится ошибкой.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">ValueError</span>: <span class="n">I/O operation on closed file.</span>
+</pre></div>
+</div>
+<section id="methods-of-file-objects">
+<span id="tut-filemethods"></span><h3 class="untranslated"><span class="section-number">7.2.1. </span>Methods of File Objects<a class="headerlink" href="#methods-of-file-objects" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Оставшиеся примеры в данном разделе предполагают, что файловый объект <code class="docutils literal notranslate"><span class="pre">f</span></code> уже был создан.</p>
+<p class="translated">Чтобы прочитать содержимое файла, можно вызвать <code class="docutils literal notranslate"><span class="pre">f.read(size)</span></code>, что прочтёт некоторое количество данных и вернёт их в виде строки (в текстовом режими) или объекта байтов (в двоичном режиме). <em>size</em> — необязательный числовой аргумент. Если <em>size</em> опущен или отрицательный, всё содержимое файла будет прочитано и возвращено. К этому надо относиться осторожно, особенно если файл большой и может не поместиться в оперативную память. В противном случае не более <em>size</em> символов (в текстовом режиме) или <em>size</em> байтов (в двоичном режиме) будет прочитано и возвращено. Если достигнут конец файла, <code class="docutils literal notranslate"><span class="pre">f.read()</span></code> вернёт пустую строку (<code class="docutils literal notranslate"><span class="pre">''</span></code>). ::)</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="go">'Это целый файл.\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="go">''</span>
+</pre></div>
+</div>
+<p class="translated">Метод <code class="docutils literal notranslate"><span class="pre">f.readline()</span></code> считывает одну строку из файла; символ перевода строки (<code class="docutils literal notranslate"><span class="pre">\n</span></code>) остаётся в конце строки и отсутствует только у последней строки, если она не кончается символом перевода строки. Это делает возвращаемое значение однозначным: если метод <code class="docutils literal notranslate"><span class="pre">f.readline()</span></code> вернул пустую строку, достигнут конец файла, а пустая строка, содержащая только символ перевода строки, представлена как <code class="docutils literal notranslate"><span class="pre">'\n'</span></code>.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="go">'Это первая строка файла.\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="go">'Вторая строка файла\n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="go">''</span>
+</pre></div>
+</div>
+<p class="translated">Для чтения строк из файла можно пройтись циклом по файловому объекту. Это эффективно с точки зрения памяти, быстро и делает код проще:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Это первая строка файла.</span>
+<span class="go">Вторая строка файла</span>
+</pre></div>
+</div>
+<p class="translated">Если вы хотите прочитать все строки файла в список, можете использовать <code class="docutils literal notranslate"><span class="pre">list(f)</span></code> или <code class="docutils literal notranslate"><span class="pre">f.readlines()</span></code>.</p>
+<p class="translated">Метод <code class="docutils literal notranslate"><span class="pre">f.write(string)</span></code> записывает содержимое <em>string</em> в файл и возвращает количество записанных символов.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'Это такой тест</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="go">15</span>
+</pre></div>
+</div>
+<p class="translated">Другие типы объектов нуждаются в преобразовании — либо в строку (в текстовом режиме), либо в объект байтов (в двоичном режиме) — перед записью:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'the answer'</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># преобразование кортежа в строку</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">18</span>
+</pre></div>
+</div>
+<p class="translated">Метод <code class="docutils literal notranslate"><span class="pre">f.tell()</span></code> возвращает целое число, указывающее текущую позицию в файле — в байтах от начала файла в бинарном режиме и в виде внутреннего условного числа в текстовом режиме.</p>
+<p class="translated">Чтобы изменить позицию внутри файлового объекта, используйте метод <code class="docutils literal notranslate"><span class="pre">f.seek(offset,</span> <span class="pre">whence)</span></code>. Новая позиция вычисляется с помощью добавления <em>offset</em> к точке отсчёта, задаваемой аргументом <em>whence</em>. Значение 0 выберет точкой отсчёта  начало файла, 1 — текущее положение, а 2 — конец файла. Аргумент <em>whence</em> может быть опущен, в таком случае его значение будет 0 и точкой отсчёта будет начало файла.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'workfile'</span><span class="p">,</span> <span class="s1">'rb+'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s1">'0123456789abcdef'</span><span class="p">)</span>
+<span class="go">16</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>      <span class="c1"># Переход к 6-му байту в файле</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">b'5'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># Переход к 3-му байту с конца</span>
+<span class="go">13</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">b'd'</span>
+</pre></div>
+</div>
+<p class="translated">В текстовых файлах (открытых без символа <code class="docutils literal notranslate"><span class="pre">b</span></code> в строке режима) разрешены только смещения относительно начала файла (за исключением смещения к самому концу с помощью <code class="docutils literal notranslate"><span class="pre">seek(0,</span> <span class="pre">2)</span></code>), причём в качестве значения <em>offset</em> допускаются только числа, которые вернул метод <code class="docutils literal notranslate"><span class="pre">f.tell()</span></code> или 0. Любое другое значение для <em>offset</em> приведёт к неопределённому поведению.</p>
+<p class="translated">Файловые объекты имеют ещё несколько дополнительных методов, таких как <a class="reference internal" href="../library/io.html#io.IOBase.isatty" title="io.IOBase.isatty"><code class="xref py py-meth docutils literal notranslate"><span class="pre">isatty()</span></code></a> и <a class="reference internal" href="../library/io.html#io.IOBase.truncate" title="io.IOBase.truncate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">truncate()</span></code></a>, которые используются реже. За полным руководством по файловым объектам обращайтесь к Справочнику по библиотеке.</p>
+</section>
+<section id="saving-structured-data-with-json">
+<span id="tut-json"></span><h3 class="translated"><span class="section-number">7.2.2. </span>Сохранение структурированных данных с <a class="reference internal" href="../library/json.html#module-json" title="json: Encode and decode the JSON format."><code class="xref py py-mod docutils literal notranslate"><span class="pre">json</span></code></a><a class="headerlink" href="#saving-structured-data-with-json" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated" id="index-2">Строки могут быть легко записаны в файл и считаны из него. Числа требуют немного больше усилий, так как метод <a class="reference internal" href="../library/io.html#io.TextIOBase.read" title="io.TextIOBase.read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code></a> возвращает только строки, которые должны быть переданы в функцию, такую как <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-func docutils literal notranslate"><span class="pre">int()</span></code></a>, которая принимает строку, например, <code class="docutils literal notranslate"><span class="pre">'123'</span></code>, и возвращает её числовое значение 123. Когда вы хотите сохранить более сложные типы данных, такие как вложенные списки и словари, парсинг и сериализация вручную становятся сложными.</p>
+<p class="translated">Вместо того, чтобы заставлять пользователей постоянно писать и отлаживать код для сохранения сложных типов данных в файлах, Python позволяет использовать популярный формат обмена данными, называемый <a class="reference external" href="https://json.org">JSON (JavaScript Object Notation)</a>. Стандартный модуль под названием <a class="reference internal" href="../library/json.html#module-json" title="json: Encode and decode the JSON format."><code class="xref py py-mod docutils literal notranslate"><span class="pre">json</span></code></a> может принимать иерархические структуры данных Python и преобразовывать их в строковые представления; этот процесс называется <em class="dfn">сериализацией</em>. Восстановление данных из строкового представления называется <em class="dfn">десериализацией</em>. Между сериализацией и десериализацией строка, представляющая объект, могла быть сохранена в файле или в другом хранилище данных либо отправлена по сетевому соединению на какой-либо удаленный компьютер.</p>
+<div class="admonition note">
+<p class="admonition-title">Примечание</p>
+<p class="translated">Формат JSON часто используется современными приложениями для передачи данных. Многие программисты уже знакомы с ним, что делает его хорошим форматом для взаимодействия с другими системами.</p>
+</div>
+<p class="translated">Если у вас есть объект <code class="docutils literal notranslate"><span class="pre">x</span></code>, вы можете получить его строковое представление в формате JSON с помощью простой строки кода:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'простой'</span><span class="p">,</span> <span class="s1">'список'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="go">'[1, "простой", "список"]'</span>
+</pre></div>
+</div>
+<p class="translated">Другой вариант функции <a class="reference internal" href="../library/json.html#json.dumps" title="json.dumps"><code class="xref py py-func docutils literal notranslate"><span class="pre">dumps()</span></code></a> — <a class="reference internal" href="../library/json.html#json.dump" title="json.dump"><code class="xref py py-func docutils literal notranslate"><span class="pre">dump()</span></code></a> — сериализует объект прямо в <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">текстовый файл</span></a>. Так, если <code class="docutils literal notranslate"><span class="pre">f</span></code> — объект <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">текстового файла</span></a>, открытый для записи, можно сделать следующее:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Чтобы снова декодировать объект, если <code class="docutils literal notranslate"><span class="pre">f</span></code> — это объект <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">бинарного файла</span></a> или <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">текстового файла</span></a>, который был открыт для чтения, выполните:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Примечание</p>
+<p class="untranslated">JSON files must be encoded in UTF-8. Use <code class="docutils literal notranslate"><span class="pre">encoding=&quot;utf-8&quot;</span></code> when opening
+JSON file as a <a class="reference internal" href="../glossary.html#term-text-file"><span class="xref std std-term">text file</span></a> for both of reading and writing.</p>
+</div>
+<p class="translated">Такой простой способ сериализации работает со списками и словарями, но чтобы сериализовывать экземпляры произвольных классов в формате JSON, требуется чуть больше работы. Справка по модулю <a class="reference internal" href="../library/json.html#module-json" title="json: Encode and decode the JSON format."><code class="xref py py-mod docutils literal notranslate"><span class="pre">json</span></code></a> расскажет, как это сделать.</p>
+<div class="admonition seealso">
+<p class="admonition-title">См. также</p>
+<p class="translated"><a class="reference internal" href="../library/pickle.html#module-pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py py-mod docutils literal notranslate"><span class="pre">pickle</span></code></a> — модуль консервирования объектов</p>
+<p class="translated">В отличие от <a class="reference internal" href="#tut-json"><span class="std std-ref">JSON</span></a>, <em>pickle</em> — это протокол, который позволяет сериализовать объекты Python любой сложности. Он специфичен для Python и не может быть использован для взаимодействия с приложениями, написанными на других языках. Ещё он небезопасен по умолчанию: десериализация данных в формате <em>pickle</em> из недоверенного источника может привести к выполнению произвольного кода, если данные были подготовлены опытным злоумышленником.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../contents.html">Оглавление</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">7. Input and Output</a><ul>
+<li><a class="reference internal" href="#fancier-output-formatting">7.1. Fancier Output Formatting</a><ul>
+<li><a class="reference internal" href="#formatted-string-literals">7.1.1. Formatted String Literals</a></li>
+<li><a class="reference internal" href="#the-string-format-method">7.1.2. The String format() Method</a></li>
+<li><a class="reference internal" href="#manual-string-formatting">7.1.3. Manual String Formatting</a></li>
+<li><a class="reference internal" href="#old-string-formatting">7.1.4. Старое форматирование строк</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reading-and-writing-files">7.2. Reading and Writing Files</a><ul>
+<li><a class="reference internal" href="#methods-of-file-objects">7.2.1. Methods of File Objects</a></li>
+<li><a class="reference internal" href="#saving-structured-data-with-json">7.2.2. Сохранение структурированных данных с <code class="xref py py-mod docutils literal notranslate"><span class="pre">json</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Предыдущий раздел</h4>
+    <p class="topless"><a href="modules.html"
+                          title="предыдущая глава"><span class="section-number">6. </span>Модули</a></p>
+  </div>
+  <div>
+    <h4>Следующий раздел</h4>
+    <p class="topless"><a href="errors.html"
+                          title="следующая глава"><span class="section-number">8. </span>Ошибки и исключения</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Эта страница</h3>
+    <ul class="this-page-menu">
+      <li><a href="../bugs.html">Report a Bug</a></li>
+      <li>
+        <a href="https://github.com/python/cpython/blob/main/Doc/tutorial/inputoutput.rst"
+            rel="nofollow">Исходный текст
+        </a>
+      </li>
+    </ul>
+  </div>
+        </div>
+<div id="sidebarbutton" title="Свернуть боковую панель">
+<span>«</span>
+</div>
+
+      </div>
+      <div class="clearer"></div>
+    </div>  
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Навигация</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Алфавитный указатель"
+             >указатель</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Содержание модулей Python"
+             >модули</a> |</li>
+        <li class="right" >
+          <a href="errors.html" title="8. Ошибки и исключения"
+             >вперёд</a> |</li>
+        <li class="right" >
+          <a href="modules.html" title="6. Модули"
+             >назад</a> |</li>
+
+          <li class="root-icon"><img src="../_static/py.svg" alt="Python logo" style="vertical-align: middle; margin-top: -1px"></li>
+          <li><a href="https://www.python.org/">Python</a> &#187;</li>
+          <li class="switchers">
+            <div class="language_switcher_placeholder"></div>
+            <div class="version_switcher_placeholder"></div>
+          </li>
+          <li>
+              
+          </li>
+    <li id="cpython-language-and-version">
+      <a href="../index.html">3.12.16 Documentation</a> &#187;
+    </li>
+
+          <li class="nav-item nav-item-1"><a href="index.html" >Руководство по Python</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">7. </span>Input and Output</a></li>
+                <li class="right">
+                    
+
+    <div class="inline-search" role="search">
+        <form class="inline-search" action="../search.html" method="get">
+          <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q" id="search-box">
+          <input type="submit" value="Поиск">
+        </form>
+    </div>
+                     |
+                </li>
+            <li class="right">
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label> |</li>
+            
+      </ul>
+    </div>  
+    <div class="footer">
+    &copy; <a href="../copyright.html">Авторское право</a> 2001-2026, Python Software Foundation.
+    <br>
+    Эта страница лицензирована в соответствии с лицензией Python Software Foundation версии 2.
+    <br>
+    Примеры, рецепты и другой код в документации дополнительно лицензируются по лицензии Zero Clause BSD.
+    <br>
+    
+      Подробнее см. в разделе <a href="/license.html">История и лицензия</a>.<br>
+    
+    
+    <br>
+
+    Python Software Foundation — некоммерческая организация.
+<a href="https://www.python.org/psf/donations/">Пожалуйста, сделайте пожертвование.</a>
+<br>
+    <br>
+      Последнее обновление нояб. 30, 2026 (11:42 UTC).
+    
+      <a href="/bugs.html">Нашли ошибку</a>?
+    
+    <br>
+
+    Создано с помощью <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="6. Модули" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://docs.python.org/3/tutorial/modules.html" />
+<meta property="og:site_name" content="Python documentation" />
+<meta property="og:description" content="Если вы выйдете из интерпретатора Python и войдёте в него снова, сделанные вами определения (функции и переменные) будут потеряны. Поэтому, если вы хотите написать более длинную программу, вам лучш..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="https://docs.python.org/3.12/ru/_images/social_previews/summary_tutorial_modules_bbefce8f.png" />
+<meta property="og:image:alt" content="Если вы выйдете из интерпретатора Python и войдёте в него снова, сделанные вами определения (функции и переменные) будут потеряны. Поэтому, если вы хотите написать более длинную программу, вам лучш..." />
+<meta name="description" content="Если вы выйдете из интерпретатора Python и войдёте в него снова, сделанные вами определения (функции и переменные) будут потеряны. Поэтому, если вы хотите написать более длинную программу, вам лучш..." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#3776ab">
+
+    <title>6. Модули &#8212; документация Python 3.12.16</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=234b1a7c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=48df1187" />
+    <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=0fc419ee" />
+    
+    <script src="../_static/documentation_options.js?v=e412e96b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    
+    <script src="../_static/sidebar.js"></script>
+    
+    <link rel="search" type="application/opensearchdescription+xml"
+          title="Поиск в документе «документация Python 3.12.16»"
+          href="../_static/opensearch.xml"/>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторское право" href="../copyright.html" />
+    <link rel="next" title="7. Input and Output" href="inputoutput.html" />
+    <link rel="prev" title="5. Структуры данных" href="datastructures.html" />
+    
+      
+      <script defer data-domain="docs.python.org" src="https://analytics.python.org/js/script.outbound-links.js"></script>
+      
+      <link rel="canonical" href="https://docs.python.org/3/tutorial/modules.html">
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+<link rel="stylesheet" href="../_static/pydoctheme_dark.css" media="(prefers-color-scheme: dark)" id="pydoctheme_dark_css">
+    <link rel="shortcut icon" type="image/png" href="../_static/py.svg">
+            <script type="text/javascript" src="../_static/copybutton.js"></script>
+            <script type="text/javascript" src="../_static/menu.js"></script>
+            <script type="text/javascript" src="../_static/search-focus.js"></script>
+            <script type="text/javascript" src="../_static/themetoggle.js"></script> 
+            <script type="text/javascript" src="../_static/rtd_switcher.js"></script>
+            <meta name="readthedocs-addons-api-version" content="1">
+
+  </head>
+<body>
+<div class="mobile-nav">
+    <input type="checkbox" id="menuToggler" class="toggler__input" aria-controls="navigation"
+           aria-pressed="false" aria-expanded="false" role="button" aria-label="Меню">
+    <nav class="nav-content" role="navigation">
+        <label for="menuToggler" class="toggler__label">
+            <span></span>
+        </label>
+        <span class="nav-items-wrapper">
+            <a href="https://www.python.org/" class="nav-logo">
+                <img src="../_static/py.svg" alt="Python logo">
+            </a>
+            <span class="version_switcher_placeholder"></span>
+            <form role="search" class="search" action="../search.html" method="get">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" class="search-icon">
+                    <path fill-rule="nonzero" fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+                </svg>
+                <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q">
+                <input type="submit" value="Поиск">
+            </form>
+        </span>
+    </nav>
+    <div class="menu-wrapper">
+        <nav class="menu" role="navigation" aria-label="main navigation">
+            <div class="language_switcher_placeholder"></div>
+            
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label>
+  <div>
+    <h3><a href="../contents.html">Оглавление</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">6. Модули</a><ul>
+<li><a class="reference internal" href="#more-on-modules">6.1. Подробнее о модулях</a><ul>
+<li><a class="reference internal" href="#executing-modules-as-scripts">6.1.1. Выполнение модулей как скриптов</a></li>
+<li><a class="reference internal" href="#the-module-search-path">6.1.2. Путь поиска модулей</a></li>
+<li><a class="reference internal" href="#compiled-python-files">6.1.3. «Скомпилированные» файлы Python</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#standard-modules">6.2. Стандартные модули</a></li>
+<li><a class="reference internal" href="#the-dir-function">6.3. Функция <code class="xref py py-func docutils literal notranslate"><span class="pre">dir()</span></code></a></li>
+<li><a class="reference internal" href="#packages">6.4. Пакеты</a><ul>
+<li><a class="reference internal" href="#importing-from-a-package">6.4.1. Импорт * из пакета</a></li>
+<li><a class="reference internal" href="#intra-package-references">6.4.2. Внутрипакетные ссылки</a></li>
+<li><a class="reference internal" href="#packages-in-multiple-directories">6.4.3. Packages in Multiple Directories</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Предыдущий раздел</h4>
+    <p class="topless"><a href="datastructures.html"
+                          title="предыдущая глава"><span class="section-number">5. </span>Структуры данных</a></p>
+  </div>
+  <div>
+    <h4>Следующий раздел</h4>
+    <p class="topless"><a href="inputoutput.html"
+                          title="следующая глава"><span class="section-number">7. </span>Input and Output</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Эта страница</h3>
+    <ul class="this-page-menu">
+      <li><a href="../bugs.html">Report a Bug</a></li>
+      <li>
+        <a href="https://github.com/python/cpython/blob/main/Doc/tutorial/modules.rst"
+            rel="nofollow">Исходный текст
+        </a>
+      </li>
+    </ul>
+  </div>
+        </nav>
+    </div>
+</div>
+
+  
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Навигация</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Алфавитный указатель"
+             accesskey="I">указатель</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Содержание модулей Python"
+             >модули</a> |</li>
+        <li class="right" >
+          <a href="inputoutput.html" title="7. Input and Output"
+             accesskey="N">вперёд</a> |</li>
+        <li class="right" >
+          <a href="datastructures.html" title="5. Структуры данных"
+             accesskey="P">назад</a> |</li>
+
+          <li class="root-icon"><img src="../_static/py.svg" alt="Python logo" style="vertical-align: middle; margin-top: -1px"></li>
+          <li><a href="https://www.python.org/">Python</a> &#187;</li>
+          <li class="switchers">
+            <div class="language_switcher_placeholder"></div>
+            <div class="version_switcher_placeholder"></div>
+          </li>
+          <li>
+              
+          </li>
+    <li id="cpython-language-and-version">
+      <a href="../index.html">3.12.16 Documentation</a> &#187;
+    </li>
+
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Руководство по Python</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">6. </span>Модули</a></li>
+                <li class="right">
+                    
+
+    <div class="inline-search" role="search">
+        <form class="inline-search" action="../search.html" method="get">
+          <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q" id="search-box">
+          <input type="submit" value="Поиск">
+        </form>
+    </div>
+                     |
+                </li>
+            <li class="right">
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label> |</li>
+            
+      </ul>
+    </div>    
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="modules">
+<span id="tut-modules"></span><h1 class="translated"><span class="section-number">6. </span>Модули<a class="headerlink" href="#modules" title="Ссылка на этот заголовок">¶</a></h1>
+<p class="translated">Если вы выйдете из интерпретатора Python и войдёте в него снова, сделанные вами определения (функции и переменные) будут потеряны. Поэтому, если вы хотите написать более длинную программу, вам лучше использовать текстовый редактор, чтобы подготовить ввод для интерпретатора, и запустить его с этим файлом в качестве входных данных. Это называется созданием <em>скрипта</em>. По мере того, как ваша программа становится длиннее, вы можете разделить ее на несколько файлов для упрощения обслуживания. Вы также можете использовать удобную функцию, которую вы написали в нескольких программах, не копируя ее определение в каждую программу.</p>
+<p class="translated">Чтобы поддержать это, в Python есть способ поместить определения в файл и использовать их в скрипте или в интерактивном экземпляре интерпретатора. Такой файл называется <em>модулем</em>; определения из модуля могут быть <em>импортированы</em> в другие модули или в <em>главный</em> модуль (набор переменных, к которым у вас есть доступ в скрипте, выполняемом на верхнем уровне и в режиме калькулятора).</p>
+<p class="translated">Модуль — это файл, содержащий определения и инструкции Python. Имя файла — это имя модуля с суффиксом <code class="file docutils literal notranslate"><span class="pre">.py</span></code>. Внутри модуля его имя (в виде строки) доступно как значение глобальной переменной <code class="docutils literal notranslate"><span class="pre">__name__</span></code>. Например, используйте ваш любимый текстовый редактор, чтобы создать файл с именем <code class="file docutils literal notranslate"><span class="pre">fibo.py</span></code> в текущем каталоге со следующим содержимым:</p>
+<div class="untranslated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fibonacci numbers module</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>    <span class="c1"># write Fibonacci series up to n</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+    <span class="nb">print</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fib2</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>   <span class="c1"># return Fibonacci series up to n</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p class="translated">Теперь запустите интерпретатор Python и импортируйте этот модуль с помощью следующей команды:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span>
+</pre></div>
+</div>
+<p class="translated">Эта команда не добавляет имена функций, определенных в <code class="docutils literal notranslate"><span class="pre">fibo</span></code>, непосредственно в текущее <a class="reference internal" href="../glossary.html#term-namespace"><span class="xref std std-term">пространство имён</span></a> (подробности см. <a class="reference internal" href="classes.html#tut-scopes"><span class="std std-ref">Области видимости и пространства имён в Python</span></a>) — она лишь добавляет туда имя модуля <code class="docutils literal notranslate"><span class="pre">fibo</span></code>. Используя имя модуля, вы можете получить доступ к функциям:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fibo</span><span class="o">.</span><span class="n">fib</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fibo</span><span class="o">.</span><span class="n">fib2</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fibo</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="go">'fibo'</span>
+</pre></div>
+</div>
+<p class="translated">Если вы собираетесь часто использовать функцию, вы можете присвоить её локальному имени:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span> <span class="o">=</span> <span class="n">fibo</span><span class="o">.</span><span class="n">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<section id="more-on-modules">
+<span id="tut-moremodules"></span><h2 class="translated"><span class="section-number">6.1. </span>Подробнее о модулях<a class="headerlink" href="#more-on-modules" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="untranslated">A module can contain executable statements as well as function definitions.
+These statements are intended to initialize the module. They are executed only
+the <em>first</em> time the module name is encountered in an import statement. <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>
+(They are also run if the file is executed as a script.)</p>
+<p class="translated">Каждый модуль имеет своё собственное приватное пространство имён, которое используется как глобальное пространство имён всеми функциями, определёнными в модуле. Таким образом, автор модуля может использовать глобальные переменные в модуле, не беспокоясь о случайных конфликтах с глобальными переменными пользователя. С другой стороны, если вы знаете, что делаете, вы можете обращаться к глобальным переменным модуля так же, как к его функциям: <code class="docutils literal notranslate"><span class="pre">modname.itemname</span></code>.</p>
+<p class="translated">Модули могут импортировать другие модули. Обычно принято, но не обязательно, размещать все инструкции <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> в начале модуля (или скрипта, если на то пошло). Имена модулей, которые были импортированы на верхнем уровне модуля (вне каких-либо функций или классов), добавляются в его глобальное пространство имён.</p>
+<p class="translated">Существует вариант инструкции <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a>, который импортирует имена из модуля прямо в пространство имён импортирующего модуля. Например:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="kn">import</span> <span class="n">fib</span><span class="p">,</span> <span class="n">fib2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<p class="translated">Это не добавляет имя модуля, из которого осуществляется импорт, в локальном пространстве имён (поэтому в примере <code class="docutils literal notranslate"><span class="pre">fibo</span></code> не определено).</p>
+<p class="translated">Есть даже вариант импортировать все имена, определённые в модуле:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<p class="translated">При этом будут импортированы все имена, кроме тех, которые начинаются с подчеркивания (<code class="docutils literal notranslate"><span class="pre">_</span></code>). В большинстве случаев Python-программисты не используют эту возможность, поскольку она добавляет в интерпретатор неизвестный набор имён и может скрыть те, что вы уже определили.</p>
+<p class="translated">Обратите внимание, что в целом практика импорта <code class="docutils literal notranslate"><span class="pre">*</span></code> из модуля или пакета не одобряется, поскольку часто приводит к плохо читаемому коду. Однако в интерактивных сеансах это допустимо, чтобы сократить объём ввода.</p>
+<p class="translated">Если после имени модуля указано <code class="xref std std-keyword docutils literal notranslate"><span class="pre">as</span></code>, то имя, следующее за <code class="xref std std-keyword docutils literal notranslate"><span class="pre">as</span></code>, привязывается непосредственно к импортированному модулю.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="o">.</span><span class="n">fib</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<p class="translated">Это фактически импортирует модуль так же, как и <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">fibo</span></code>, с той лишь разницей, что он доступен как <code class="docutils literal notranslate"><span class="pre">fib</span></code>.</p>
+<p class="translated">Это также можно использовать с <a class="reference internal" href="../reference/simple_stmts.html#from"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">from</span></code></a>, что даёт аналогичный эффект:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fibo</span><span class="w"> </span><span class="kn">import</span> <span class="n">fib</span> <span class="k">as</span> <span class="n">fibonacci</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fibonacci</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Примечание</p>
+<p class="translated">По соображениям эффективности каждый модуль импортируется только один раз за сеанс интерпретатора. Поэтому, если вы меняете свои модули, вы должны перезапустить интерпретатор — или, если вы хотите протестировать в интерактивном режиме только один модуль, использовать <a class="reference internal" href="../library/importlib.html#importlib.reload" title="importlib.reload"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.reload()</span></code></a>, например <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">importlib;</span> <span class="pre">importlib.reload(имя</span> <span class="pre">модуля)</span></code>.</p>
+</div>
+<section id="executing-modules-as-scripts">
+<span id="tut-modulesasscripts"></span><h3 class="translated"><span class="section-number">6.1.1. </span>Выполнение модулей как скриптов<a class="headerlink" href="#executing-modules-as-scripts" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Когда вы запускаете модуль Python с помощью</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">fibo</span><span class="o">.</span><span class="n">py</span> <span class="o">&lt;</span><span class="n">arguments</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p class="translated">код в модуле будет выполнен так же, как если бы вы его импортировали, но с параметром <code class="docutils literal notranslate"><span class="pre">__name__</span></code>, установленным в <code class="docutils literal notranslate"><span class="pre">&quot;__main__&quot;</span></code>. Это означает, что добавив этот код в конец вашего модуля:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+    <span class="n">fib</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p class="translated">вы можете сделать файл пригодным как в качестве скрипта, так и в качестве импортируемого модуля, поскольку код, анализирующий аргументы командной строки, запускается только если модуль выполняется как «основной» файл:</p>
+<div class="translated highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>fibo.py<span class="w"> </span><span class="m">50</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34</span>
+</pre></div>
+</div>
+<p class="translated">Если модуль импортирован, этот код не выполняется:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span>
+<span class="gp">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p class="translated">Это часто используется либо для предоставления удобного пользовательского интерфейса к модулю, либо для целей тестирования (запуск модуля как скрипта запускает набор тестов).</p>
+</section>
+<section id="the-module-search-path">
+<span id="tut-searchpath"></span><h3 class="translated"><span class="section-number">6.1.2. </span>Путь поиска модулей<a class="headerlink" href="#the-module-search-path" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated" id="index-0">Когда импортируется модуль с именем <code class="xref py py-mod docutils literal notranslate"><span class="pre">spam</span></code>, интерпретатор сначала ищет встроенный модуль с таким именем. Имена этих модулей перечислены в <a class="reference internal" href="../library/sys.html#sys.builtin_module_names" title="sys.builtin_module_names"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.builtin_module_names</span></code></a>. Если его там нет, интерпретатор ищет файл с именем <code class="file docutils literal notranslate"><span class="pre">spam.py</span></code> в каталогах, список которых задаётся переменной <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>. <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> инициализируется из следующих источников:</p>
+<ul class="simple">
+<li><p class="translated">Каталог, содержащий входной скрипт (или текущий каталог, если файл не указан).</p></li>
+<li><p class="translated"><span class="target" id="index-14"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONPATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PYTHONPATH</span></code></a> (список имён каталогов с тем же синтаксисом, что и переменная окружения <span class="target" id="index-15"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PATH</span></code>).</p></li>
+<li><p class="translated">Значение по умолчанию, определяемое способом установки Python (обычно включает каталог <code class="docutils literal notranslate"><span class="pre">site-packages</span></code>, который обрабатывается модулем <a class="reference internal" href="../library/site.html#module-site" title="site: Module responsible for site-specific configuration."><code class="xref py py-mod docutils literal notranslate"><span class="pre">site</span></code></a>).</p></li>
+</ul>
+<p class="translated">Более подробная информация приведена в <a class="reference internal" href="../library/sys_path_init.html#sys-path-init"><span class="std std-ref">The initialization of the sys.path module search path</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Примечание</p>
+<p class="translated">В файловых системах, поддерживающих символические ссылки, каталог, содержащий входной скрипт, определяется после перехода по символической ссылке. Другими словами, каталог, содержащий символическую ссылку, <strong>не</strong> добавляется в путь поиска модулей.</p>
+</div>
+<p class="translated">После инициализации Python-программы могут изменять <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> вручную. Кроме того, каталог, содержащий выполняемый скрипт, помещается в начало пути поиска модулей — перед путями стандартной библиотеки. Из-за этого файлы из этого каталога будут загружаться вместо библиотечных модулей с тем же именем. Такая подмена считается ошибкой, если она не была намеренной. Подробнее см. раздел <a class="reference internal" href="#tut-standardmodules"><span class="std std-ref">Стандартные модули</span></a>.</p>
+</section>
+<section id="compiled-python-files">
+<span id="tut-pycache"></span><h3 class="translated"><span class="section-number">6.1.3. </span>«Скомпилированные» файлы Python<a class="headerlink" href="#compiled-python-files" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Чтобы ускорить загрузку модулей, Python кэширует скомпилированную версию каждого модуля в каталоге <code class="docutils literal notranslate"><span class="pre">__pycache__</span></code> под именем <code class="file docutils literal notranslate"><span class="pre">module.</span><em><span class="pre">version</span></em><span class="pre">.pyc</span></code>, где версия кодирует формат скомпилированного файла. Обычно она содержит номер версии Python. Например, в CPython 3.3 скомпилированная версия spam.py будет закэширована как <code class="docutils literal notranslate"><span class="pre">__pycache__/spam.cpython-33.pyc</span></code>. Такое соглашение об именах позволяет скомпилированным модулям из разных выпусков и разных версий Python существовать вместе.</p>
+<p class="translated">Python сверяет даты изменения исходного файла и его скомпилированной версии, чтобы понять, устарела ли она и нужно ли её перекомпилировать. Это полностью автоматический процесс. Скомпилированные модули также не зависят от платформы, поэтому одну и ту же библиотеку можно использовать на системах с разной архитектурой.</p>
+<p class="translated">Python не проверяет кэш в двух случаях. Во-первых, он всегда перекомпилирует модуль, загруженный напрямую из командной строки, и не сохраняет результат. Во-вторых, он не проверяет кэш, если отсутствует исходный файл. Чтобы поддерживать распространение без исходников (только в виде скомпилированных файлов), скомпилированный модуль должен находиться в каталоге исходников, и при этом исходного файла быть не должно.</p>
+<p class="translated">Несколько советов для экспертов:</p>
+<ul class="simple">
+<li><p class="translated">Вы можете использовать опции <a class="reference internal" href="../using/cmdline.html#cmdoption-O"><code class="xref std std-option docutils literal notranslate"><span class="pre">-O</span></code></a> или <a class="reference internal" href="../using/cmdline.html#cmdoption-OO"><code class="xref std std-option docutils literal notranslate"><span class="pre">-OO</span></code></a> при запуске Python, чтобы уменьшить размер скомпилированного модуля. Опция <code class="docutils literal notranslate"><span class="pre">-O</span></code> удаляет инструкции assert, а <code class="docutils literal notranslate"><span class="pre">-OO</span></code> удаляет и assert, и строки __doc__. Поскольку некоторые программы могут полагаться на их наличие, использовать эти опции стоит только если вы точно понимаете последствия. «Оптимизированные» модули имеют тег <code class="docutils literal notranslate"><span class="pre">opt-</span></code> и обычно меньше по размеру. В будущих выпусках поведение оптимизации может измениться.</p></li>
+<li><p class="translated">Программа не работает быстрее при запуске из файла <code class="docutils literal notranslate"><span class="pre">.pyc</span></code>, чем при запуске из <code class="docutils literal notranslate"><span class="pre">.py</span></code>. Отличие только в том, что файлы <code class="docutils literal notranslate"><span class="pre">.pyc</span></code> загружаются быстрее.</p></li>
+<li><p class="translated">Модуль <a class="reference internal" href="../library/compileall.html#module-compileall" title="compileall: Tools for byte-compiling all Python source files in a directory tree."><code class="xref py py-mod docutils literal notranslate"><span class="pre">compileall</span></code></a> может создать файлы .pyc для всех модулей в каталоге.</p></li>
+<li><p class="translated">Подробности этого процесса, включая блок-схему принятия решений, приведены в <span class="target" id="index-16"></span><a class="pep reference external" href="https://peps.python.org/pep-3147/"><strong>PEP 3147</strong></a>.</p></li>
+</ul>
+</section>
+</section>
+<section id="standard-modules">
+<span id="tut-standardmodules"></span><h2 class="translated"><span class="section-number">6.2. </span>Стандартные модули<a class="headerlink" href="#standard-modules" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated" id="index-4">Python поставляется с библиотекой стандартных модулей, описанной в отдельном документе «Справочник по библиотеке Python» («Справочник по библиотеке» далее). Некоторые модули встроены в интерпретатор; они обеспечивают доступ к операциям, которые не являются частью ядра языка, но тем не менее встроены — либо для повышения эффективности, либо для обеспечения доступа к примитивам операционной системы, таким как системные вызовы. Набор таких модулей является опцией конфигурации, а также зависит от базовой платформы. Например, модуль <a class="reference internal" href="../library/winreg.html#module-winreg" title="winreg: Routines and objects for manipulating the Windows registry. (Windows)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">winreg</span></code></a> предоставляется только в системах Windows. Отдельного внимания заслуживает один модуль: <a class="reference internal" href="../library/sys.html#module-sys" title="sys: Access system-specific parameters and functions."><code class="xref py py-mod docutils literal notranslate"><span class="pre">sys</span></code></a>, который встроен в каждый интерпретатор Python. Переменные <code class="docutils literal notranslate"><span class="pre">sys.ps1</span></code> и <code class="docutils literal notranslate"><span class="pre">sys.ps2</span></code> определяют строки, используемые в качестве основного и вторичного приглашений:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">ps1</span>
+<span class="go">'&gt;&gt;&gt; '</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">ps2</span>
+<span class="go">'... '</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">ps1</span> <span class="o">=</span> <span class="s1">'C&gt; '</span>
+<span class="go">C&gt; print('Фу!')</span>
+<span class="go">Фу!</span>
+<span class="go">C&gt;</span>
+</pre></div>
+</div>
+<p class="translated">Эти две переменные определяются только если интерпретатор работает в интерактивном режиме.</p>
+<p class="translated">Переменная <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> — это список строк, определяющий путь поиска модулей интерпретатором. Значение по умолчанию для этого списка берётся из переменной окружения <span class="target" id="index-17"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONPATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PYTHONPATH</span></code></a>, либо из встроенного значения, если <span class="target" id="index-18"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONPATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PYTHONPATH</span></code></a> не установлена. Вы можете изменить его, используя стандартные операции со списками:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'/ufs/guido/lib/python'</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-dir-function">
+<span id="tut-dir"></span><h2 class="translated"><span class="section-number">6.3. </span>Функция <a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate"><span class="pre">dir()</span></code></a><a class="headerlink" href="#the-dir-function" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Встроенная функция <a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate"><span class="pre">dir()</span></code></a> используется для того, чтобы узнать, какие имена определяет модуль. Она возвращает отсортированный список строк:</p>
+<div class="untranslated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">(</span><span class="n">fibo</span><span class="p">)</span>
+<span class="go">['__name__', 'fib', 'fib2']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>
+<span class="go">['__breakpointhook__', '__displayhook__', '__doc__', '__excepthook__',</span>
+<span class="go"> '__interactivehook__', '__loader__', '__name__', '__package__', '__spec__',</span>
+<span class="go"> '__stderr__', '__stdin__', '__stdout__', '__unraisablehook__',</span>
+<span class="go"> '_clear_type_cache', '_current_frames', '_debugmallocstats', '_framework',</span>
+<span class="go"> '_getframe', '_git', '_home', '_xoptions', 'abiflags', 'addaudithook',</span>
+<span class="go"> 'api_version', 'argv', 'audit', 'base_exec_prefix', 'base_prefix',</span>
+<span class="go"> 'breakpointhook', 'builtin_module_names', 'byteorder', 'call_tracing',</span>
+<span class="go"> 'callstats', 'copyright', 'displayhook', 'dont_write_bytecode', 'exc_info',</span>
+<span class="go"> 'excepthook', 'exec_prefix', 'executable', 'exit', 'flags', 'float_info',</span>
+<span class="go"> 'float_repr_style', 'get_asyncgen_hooks', 'get_coroutine_origin_tracking_depth',</span>
+<span class="go"> 'getallocatedblocks', 'getdefaultencoding', 'getdlopenflags',</span>
+<span class="go"> 'getfilesystemencodeerrors', 'getfilesystemencoding', 'getprofile',</span>
+<span class="go"> 'getrecursionlimit', 'getrefcount', 'getsizeof', 'getswitchinterval',</span>
+<span class="go"> 'gettrace', 'hash_info', 'hexversion', 'implementation', 'int_info',</span>
+<span class="go"> 'intern', 'is_finalizing', 'last_traceback', 'last_type', 'last_value',</span>
+<span class="go"> 'maxsize', 'maxunicode', 'meta_path', 'modules', 'path', 'path_hooks',</span>
+<span class="go"> 'path_importer_cache', 'platform', 'prefix', 'ps1', 'ps2', 'pycache_prefix',</span>
+<span class="go"> 'set_asyncgen_hooks', 'set_coroutine_origin_tracking_depth', 'setdlopenflags',</span>
+<span class="go"> 'setprofile', 'setrecursionlimit', 'setswitchinterval', 'settrace', 'stderr',</span>
+<span class="go"> 'stdin', 'stdout', 'thread_info', 'unraisablehook', 'version', 'version_info',</span>
+<span class="go"> 'warnoptions']</span>
+</pre></div>
+</div>
+<p class="translated">Без аргументов <a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate"><span class="pre">dir()</span></code></a> перечисляет имена, которые вы определили на данный момент:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">fibo</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span> <span class="o">=</span> <span class="n">fibo</span><span class="o">.</span><span class="n">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">()</span>
+<span class="go">['__builtins__', '__name__', 'a', 'fib', 'fibo', 'sys']</span>
+</pre></div>
+</div>
+<p class="translated">Обратите внимание, что здесь перечислены все типы имен: переменные, модули, функции и т. д.</p>
+<p class="translated" id="index-7"><a class="reference internal" href="../library/functions.html#dir" title="dir"><code class="xref py py-func docutils literal notranslate"><span class="pre">dir()</span></code></a> не перечисляет имена встроенных функций и переменных. Если вам нужен их список, они определены в стандартном модуле <a class="reference internal" href="../library/builtins.html#module-builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py py-mod docutils literal notranslate"><span class="pre">builtins</span></code></a>:</p>
+<div class="untranslated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">builtins</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dir</span><span class="p">(</span><span class="n">builtins</span><span class="p">)</span>
+<span class="go">['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException',</span>
+<span class="go"> 'BlockingIOError', 'BrokenPipeError', 'BufferError', 'BytesWarning',</span>
+<span class="go"> 'ChildProcessError', 'ConnectionAbortedError', 'ConnectionError',</span>
+<span class="go"> 'ConnectionRefusedError', 'ConnectionResetError', 'DeprecationWarning',</span>
+<span class="go"> 'EOFError', 'Ellipsis', 'EnvironmentError', 'Exception', 'False',</span>
+<span class="go"> 'FileExistsError', 'FileNotFoundError', 'FloatingPointError',</span>
+<span class="go"> 'FutureWarning', 'GeneratorExit', 'IOError', 'ImportError',</span>
+<span class="go"> 'ImportWarning', 'IndentationError', 'IndexError', 'InterruptedError',</span>
+<span class="go"> 'IsADirectoryError', 'KeyError', 'KeyboardInterrupt', 'LookupError',</span>
+<span class="go"> 'MemoryError', 'NameError', 'None', 'NotADirectoryError', 'NotImplemented',</span>
+<span class="go"> 'NotImplementedError', 'OSError', 'OverflowError',</span>
+<span class="go"> 'PendingDeprecationWarning', 'PermissionError', 'ProcessLookupError',</span>
+<span class="go"> 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning',</span>
+<span class="go"> 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError',</span>
+<span class="go"> 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError',</span>
+<span class="go"> 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError',</span>
+<span class="go"> 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning',</span>
+<span class="go"> 'ValueError', 'Warning', 'ZeroDivisionError', '_', '__build_class__',</span>
+<span class="go"> '__debug__', '__doc__', '__import__', '__name__', '__package__', 'abs',</span>
+<span class="go"> 'all', 'any', 'ascii', 'bin', 'bool', 'bytearray', 'bytes', 'callable',</span>
+<span class="go"> 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits',</span>
+<span class="go"> 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'exit',</span>
+<span class="go"> 'filter', 'float', 'format', 'frozenset', 'getattr', 'globals', 'hasattr',</span>
+<span class="go"> 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass',</span>
+<span class="go"> 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview',</span>
+<span class="go"> 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property',</span>
+<span class="go"> 'quit', 'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice',</span>
+<span class="go"> 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars',</span>
+<span class="go"> 'zip']</span>
+</pre></div>
+</div>
+</section>
+<section id="packages">
+<span id="tut-packages"></span><h2 class="translated"><span class="section-number">6.4. </span>Пакеты<a class="headerlink" href="#packages" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Пакеты — это способ структурирования пространства имён модулей Python с помощью «имён модулей с точками». Например, имя модуля <code class="xref py py-mod docutils literal notranslate"><span class="pre">A.B</span></code> обозначает подмодуль <code class="docutils literal notranslate"><span class="pre">B</span></code> в пакете <code class="docutils literal notranslate"><span class="pre">A</span></code>. Точно так же, как использование модулей избавляет авторов разных модулей от необходимости беспокоиться о конфликте имён глобальных переменных, использование имён модулей с точками избавляет авторов многомодульных пакетов, таких как NumPy или Pillow, от необходимости беспокоиться о конфликте имён модулей друг с другом.</p>
+<p class="translated">Предположим, вы хотите разработать набор модулей («пакет») для единообразной обработки звуковых файлов и звуковых данных. Существует множество различных форматов звуковых файлов (обычно различаемых по расширению, например: <code class="file docutils literal notranslate"><span class="pre">.wav</span></code>, <code class="file docutils literal notranslate"><span class="pre">.aiff</span></code>, <code class="file docutils literal notranslate"><span class="pre">.au</span></code>), поэтому вам, возможно, придётся создать и поддерживать растущую коллекцию модулей для преобразования между различными форматами файлов. Также существует множество различных операций, которые вы можете захотеть выполнять над звуковыми данными (таких как микширование, добавление эха, применение функции эквалайзера, создание искусственного стереоэффекта), поэтому, кроме того, вам предстоит писать бесконечный поток модулей для выполнения этих операций. Вот возможная структура вашего пакета (представленная в виде иерархической файловой системы):</p>
+<div class="translated highlight-text notranslate"><div class="highlight"><pre><span></span>sound/                          Пакет верхнего уровня
+      __init__.py               Инициализация пакета sound
+      formats/                  Подпакет для преобразования форматов файлов
+              __init__.py
+              wavread.py
+              wavwrite.py
+              aiffread.py
+              aiffwrite.py
+              auread.py
+              auwrite.py
+              ...
+      effects/                  Подпакет звуковых эффектов
+              __init__.py
+              echo.py
+              surround.py
+              reverse.py
+              ...
+      filters/                  Подпакет фильтров
+              __init__.py
+              equalizer.py
+              vocoder.py
+              karaoke.py
+              ...
+</pre></div>
+</div>
+<p class="translated">При импорте пакета Python просматривает каталоги из <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> в поисках подкаталога пакета.</p>
+<p class="translated">Файлы <code class="file docutils literal notranslate"><span class="pre">__init__.py</span></code> нужны для того, чтобы Python рассматривал каталоги, содержащие этот файл, как пакеты (если только не используется <a class="reference internal" href="../glossary.html#term-namespace-package"><span class="xref std std-term">пакет пространства имён</span></a>, что является относительно продвинутой возможностью). Это предотвращает ситуацию, когда каталог с обычным именем, например <code class="docutils literal notranslate"><span class="pre">string</span></code>, случайно скрывает настоящие модули, находящиеся дальше в пути поиска модулей. В простейшем случае <code class="file docutils literal notranslate"><span class="pre">__init__.py</span></code> может быть просто пустым файлом, но он также может выполнять код инициализации пакета или задавать переменную <code class="docutils literal notranslate"><span class="pre">__all__</span></code>, которая будет описана позже.</p>
+<p class="translated">Пользователи пакета могут импортировать отдельные модули из пакета, например:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sound.effects.echo</span>
+</pre></div>
+</div>
+<p class="translated">Это загружает подмодуль <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound.effects.echo</span></code>. Обращаться к нему нужно по его полному имени.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">sound</span><span class="o">.</span><span class="n">effects</span><span class="o">.</span><span class="n">echo</span><span class="o">.</span><span class="n">echofilter</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">atten</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Альтернативный способ импорта подмодуля:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sound.effects</span><span class="w"> </span><span class="kn">import</span> <span class="n">echo</span>
+</pre></div>
+</div>
+<p class="translated">Это также загружает подмодуль <code class="xref py py-mod docutils literal notranslate"><span class="pre">echo</span></code> и делает его доступным без префикса пакета, поэтому его можно использовать следующим образом:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">echo</span><span class="o">.</span><span class="n">echofilter</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">atten</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Еще один вариант — импортировать нужную функцию или переменную напрямую:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sound.effects.echo</span><span class="w"> </span><span class="kn">import</span> <span class="n">echofilter</span>
+</pre></div>
+</div>
+<p class="translated">Опять же, это загружает подмодуль <code class="xref py py-mod docutils literal notranslate"><span class="pre">echo</span></code>, но при этом делает его функцию <code class="xref py py-func docutils literal notranslate"><span class="pre">echofilter()</span></code> доступной напрямую:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">echofilter</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">atten</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Обратите внимание, что при использовании <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">package</span> <span class="pre">import</span> <span class="pre">item</span></code> этот item может быть либо подмодулем (или подпакетом) пакета, либо каким-либо другим именем, определённым в пакете, например, функцией, классом или переменной. Инструкция <code class="docutils literal notranslate"><span class="pre">import</span></code> сначала проверяет, определено ли это имя в пакете; в противном случае она предполагает, что это модуль, и пытается его загрузить. Если это не удаётся, возникает исключение <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportError</span></code></a>.</p>
+<p class="translated">Напротив, при использовании синтаксиса типа <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">item.subitem.subsubitem</span></code>, каждый элемент, кроме последнего, должен быть пакетом. Последний элемент может быть модулем или пакетом, но не может быть классом, функцией или переменной, определённой в предыдущем элементе.</p>
+<section id="importing-from-a-package">
+<span id="tut-pkg-import-star"></span><h3 class="translated"><span class="section-number">6.4.1. </span>Импорт * из пакета<a class="headerlink" href="#importing-from-a-package" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated" id="index-8">Что же происходит, когда пользователь пишет <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code>? В идеале можно было бы надеяться, что это каким-то образом пройдёт по файловой системе, найдёт все подмодули в пакете и импортирует их. Это могло бы занять много времени, а импорт подмодулей мог бы иметь нежелательные побочные эффекты, которые должны происходить только при явном импорте подмодуля.</p>
+<p class="translated">Единственное решение — чтобы автор пакета предоставил явный перечень его содержимого. Инструкция <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> использует следующее соглашение: если в файле <code class="file docutils literal notranslate"><span class="pre">__init__.py</span></code> пакета определён список с именем <code class="docutils literal notranslate"><span class="pre">__all__</span></code>, он считается списком имён модулей, которые должны быть импортированы при выполнении <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">package</span> <span class="pre">import</span> <span class="pre">*</span></code>. Автор пакета должен поддерживать этот список в актуальном состоянии при выпуске новой версии пакета. Авторы пакетов также могут решить вовсе не поддерживать его, если не считают полезным использование импорта со звёздочкой для своего пакета. Например, файл <code class="file docutils literal notranslate"><span class="pre">sound/effects/__init__.py</span></code> может содержать следующий код:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"echo"</span><span class="p">,</span> <span class="s2">"surround"</span><span class="p">,</span> <span class="s2">"reverse"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p class="translated">Это будет означать, что <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code> импортирует три указанных подмодуля пакета <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound.effects</span></code>.</p>
+<p class="translated">Имейте в виду, что подмодули могут быть скрыты локально определёнными именами. Например, если вы добавили функцию <code class="docutils literal notranslate"><span class="pre">reverse</span></code> в файл <code class="file docutils literal notranslate"><span class="pre">sound/effects/__init__.py</span></code>, то <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code> будет импортировать только два подмодуля — <code class="docutils literal notranslate"><span class="pre">echo</span></code> и <code class="docutils literal notranslate"><span class="pre">surround</span></code> — но <strong>не</strong> подмодуль <code class="docutils literal notranslate"><span class="pre">reverse</span></code>, потому что его скрывает локально определённая функция <code class="docutils literal notranslate"><span class="pre">reverse</span></code>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"echo"</span><span class="p">,</span>      <span class="c1"># ссылается на файл 'echo.py'</span>
+    <span class="s2">"surround"</span><span class="p">,</span>  <span class="c1"># ссылается на файл 'surround.py'</span>
+    <span class="s2">"reverse"</span><span class="p">,</span>   <span class="c1"># !!! теперь ссылается на функцию 'reverse'!!!</span>
+<span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reverse</span><span class="p">(</span><span class="n">msg</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>  <span class="c1"># &lt;-- это имя скрывает подмодуль 'reverse.py'</span>
+    <span class="k">return</span> <span class="n">msg</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>    <span class="c1">#     в случае 'from sound.effects import *'</span>
+</pre></div>
+</div>
+<p class="translated">Если <code class="docutils literal notranslate"><span class="pre">__all__</span></code> не определён, инструкция <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">*</span></code> <em>не</em> импортирует все подмодули из пакета <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound.effects</span></code> в текущее пространство имён; она только гарантирует, что пакет <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound.effects</span></code> был импортирован (возможно, запуская любой код инициализации из <code class="file docutils literal notranslate"><span class="pre">__init__.py</span></code>), а затем импортирует имена, определённые в пакете. Это включает любые имена (и явно загруженные подмодули), определённые в <code class="file docutils literal notranslate"><span class="pre">__init__.py</span></code>. Это также включает любые подмодули пакета, которые были явно загружены предыдущими инструкциями <a class="reference internal" href="../reference/simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a>. Рассмотрим этот код:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sound.effects.echo</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sound.effects.surround</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sound.effects</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</pre></div>
+</div>
+<p class="translated">В этом примере модули <code class="xref py py-mod docutils literal notranslate"><span class="pre">echo</span></code> и <code class="xref py py-mod docutils literal notranslate"><span class="pre">surround</span></code> импортируются в текущее пространство имён, потому что они определены в пакете <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound.effects</span></code> на момент выполнения инструкции <code class="docutils literal notranslate"><span class="pre">from...import</span></code>. (Это работает и в том случае, если <code class="docutils literal notranslate"><span class="pre">__all__</span></code> определён.)</p>
+<p class="translated">Хотя некоторые модули спроектированы так, чтобы экспортировать только имена, соответствующие определённым шаблонам при использовании <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">*</span></code>, это всё ещё считается плохой практикой в промышленном коде.</p>
+<p class="translated">Помните, нет ничего плохого в использовании <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">package</span> <span class="pre">import</span> <span class="pre">specific_submodule</span></code>! Фактически, это рекомендуемая нотация, если только импортирующему модулю не требуется использовать подмодули с одинаковыми именами из разных пакетов.</p>
+</section>
+<section id="intra-package-references">
+<span id="id2"></span><h3 class="translated"><span class="section-number">6.4.2. </span>Внутрипакетные ссылки<a class="headerlink" href="#intra-package-references" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Когда пакеты структурированы в подпакеты (как в примере с пакетом <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound</span></code>), вы можете использовать абсолютный импорт для ссылки на подмодули соседних пакетов. Например, если модулю <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound.filters.vocoder</span></code> необходимо использовать модуль <code class="xref py py-mod docutils literal notranslate"><span class="pre">echo</span></code> в пакете <code class="xref py py-mod docutils literal notranslate"><span class="pre">sound.effects</span></code>, он может использовать <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sound.effects</span> <span class="pre">import</span> <span class="pre">echo</span></code>.</p>
+<p class="translated">Также вы можете использовать относительные импорты с инструкцией в форме <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">module</span> <span class="pre">import</span> <span class="pre">name</span></code>. Такие импорты используют ведущие точки для указания текущего и родительских пакетов, участвующих в относительном импорте. Например, в модуле <code class="xref py py-mod docutils literal notranslate"><span class="pre">surround</span></code> вы можете написать:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">echo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">formats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">equalizer</span>
+</pre></div>
+</div>
+<p class="untranslated">Note that relative imports are based on the name of the current module.  Since
+the name of the main module is always <code class="docutils literal notranslate"><span class="pre">&quot;__main__&quot;</span></code>, modules intended for use
+as the main module of a Python application must always use absolute imports.</p>
+</section>
+<section id="packages-in-multiple-directories">
+<h3 class="untranslated"><span class="section-number">6.4.3. </span>Packages in Multiple Directories<a class="headerlink" href="#packages-in-multiple-directories" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="untranslated">Packages support one more special attribute, <a class="reference internal" href="../reference/datamodel.html#module.__path__" title="module.__path__"><code class="xref py py-attr docutils literal notranslate"><span class="pre">__path__</span></code></a>.  This is
+initialized to be a <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a> of strings containing the name of the
+directory holding the
+package’s <code class="file docutils literal notranslate"><span class="pre">__init__.py</span></code> before the code in that file is executed.  This
+variable can be modified; doing so affects future searches for modules and
+subpackages contained in the package.</p>
+<p class="untranslated">While this feature is not often needed, it can be used to extend the set of
+modules found in a package.</p>
+<p class="translated rubric">Примечания</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id3" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p class="translated">На самом деле, определения функций также являются «инструкциями», которые «выполняются»; выполнение определения функции на уровне модуля добавляет имя функции в глобальное пространство имён модуля.</p>
+</aside>
+</aside>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../contents.html">Оглавление</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">6. Модули</a><ul>
+<li><a class="reference internal" href="#more-on-modules">6.1. Подробнее о модулях</a><ul>
+<li><a class="reference internal" href="#executing-modules-as-scripts">6.1.1. Выполнение модулей как скриптов</a></li>
+<li><a class="reference internal" href="#the-module-search-path">6.1.2. Путь поиска модулей</a></li>
+<li><a class="reference internal" href="#compiled-python-files">6.1.3. «Скомпилированные» файлы Python</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#standard-modules">6.2. Стандартные модули</a></li>
+<li><a class="reference internal" href="#the-dir-function">6.3. Функция <code class="xref py py-func docutils literal notranslate"><span class="pre">dir()</span></code></a></li>
+<li><a class="reference internal" href="#packages">6.4. Пакеты</a><ul>
+<li><a class="reference internal" href="#importing-from-a-package">6.4.1. Импорт * из пакета</a></li>
+<li><a class="reference internal" href="#intra-package-references">6.4.2. Внутрипакетные ссылки</a></li>
+<li><a class="reference internal" href="#packages-in-multiple-directories">6.4.3. Packages in Multiple Directories</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Предыдущий раздел</h4>
+    <p class="topless"><a href="datastructures.html"
+                          title="предыдущая глава"><span class="section-number">5. </span>Структуры данных</a></p>
+  </div>
+  <div>
+    <h4>Следующий раздел</h4>
+    <p class="topless"><a href="inputoutput.html"
+                          title="следующая глава"><span class="section-number">7. </span>Input and Output</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Эта страница</h3>
+    <ul class="this-page-menu">
+      <li><a href="../bugs.html">Report a Bug</a></li>
+      <li>
+        <a href="https://github.com/python/cpython/blob/main/Doc/tutorial/modules.rst"
+            rel="nofollow">Исходный текст
+        </a>
+      </li>
+    </ul>
+  </div>
+        </div>
+<div id="sidebarbutton" title="Свернуть боковую панель">
+<span>«</span>
+</div>
+
+      </div>
+      <div class="clearer"></div>
+    </div>  
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Навигация</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Алфавитный указатель"
+             >указатель</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Содержание модулей Python"
+             >модули</a> |</li>
+        <li class="right" >
+          <a href="inputoutput.html" title="7. Input and Output"
+             >вперёд</a> |</li>
+        <li class="right" >
+          <a href="datastructures.html" title="5. Структуры данных"
+             >назад</a> |</li>
+
+          <li class="root-icon"><img src="../_static/py.svg" alt="Python logo" style="vertical-align: middle; margin-top: -1px"></li>
+          <li><a href="https://www.python.org/">Python</a> &#187;</li>
+          <li class="switchers">
+            <div class="language_switcher_placeholder"></div>
+            <div class="version_switcher_placeholder"></div>
+          </li>
+          <li>
+              
+          </li>
+    <li id="cpython-language-and-version">
+      <a href="../index.html">3.12.16 Documentation</a> &#187;
+    </li>
+
+          <li class="nav-item nav-item-1"><a href="index.html" >Руководство по Python</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">6. </span>Модули</a></li>
+                <li class="right">
+                    
+
+    <div class="inline-search" role="search">
+        <form class="inline-search" action="../search.html" method="get">
+          <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q" id="search-box">
+          <input type="submit" value="Поиск">
+        </form>
+    </div>
+                     |
+                </li>
+            <li class="right">
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label> |</li>
+            
+      </ul>
+    </div>  
+    <div class="footer">
+    &copy; <a href="../copyright.html">Авторское право</a> 2001-2026, Python Software Foundation.
+    <br>
+    Эта страница лицензирована в соответствии с лицензией Python Software Foundation версии 2.
+    <br>
+    Примеры, рецепты и другой код в документации дополнительно лицензируются по лицензии Zero Clause BSD.
+    <br>
+    
+      Подробнее см. в разделе <a href="/license.html">История и лицензия</a>.<br>
+    
+    
+    <br>
+
+    Python Software Foundation — некоммерческая организация.
+<a href="https://www.python.org/psf/donations/">Пожалуйста, сделайте пожертвование.</a>
+<br>
+    <br>
+      Последнее обновление нояб. 30, 2026 (11:42 UTC).
+    
+      <a href="/bugs.html">Нашли ошибку</a>?
+    
+    <br>
+
+    Создано с помощью <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+
+  </body>
+</html>
