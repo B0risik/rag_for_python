@@ -1,4 +1,4 @@
 beautifulsoup4
 docutils
 chromadb
-sentence-transformers
+fastembed

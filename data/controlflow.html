@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="4. Больше инструментов управления потоком выполнения программы" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://docs.python.org/3/tutorial/controlflow.html" />
+<meta property="og:site_name" content="Python documentation" />
+<meta property="og:description" content="Помимо только что представленной инструкции while, Python использует ещё несколько, с которыми мы столкнёмся в этой главе. Инструкция if: Пожалуй, самый известный тип инструкции — это if. Например:..." />
+<meta property="og:image:width" content="1146" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image" content="https://docs.python.org/3.12/ru/_images/social_previews/summary_tutorial_controlflow_da36276a.png" />
+<meta property="og:image:alt" content="Помимо только что представленной инструкции while, Python использует ещё несколько, с которыми мы столкнёмся в этой главе. Инструкция if: Пожалуй, самый известный тип инструкции — это if. Например:..." />
+<meta name="description" content="Помимо только что представленной инструкции while, Python использует ещё несколько, с которыми мы столкнёмся в этой главе. Инструкция if: Пожалуй, самый известный тип инструкции — это if. Например:..." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#3776ab">
+
+    <title>4. Больше инструментов управления потоком выполнения программы &#8212; документация Python 3.12.16</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css?v=234b1a7c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=48df1187" />
+    <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=0fc419ee" />
+    
+    <script src="../_static/documentation_options.js?v=e412e96b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    
+    <script src="../_static/sidebar.js"></script>
+    
+    <link rel="search" type="application/opensearchdescription+xml"
+          title="Поиск в документе «документация Python 3.12.16»"
+          href="../_static/opensearch.xml"/>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторское право" href="../copyright.html" />
+    <link rel="next" title="5. Структуры данных" href="datastructures.html" />
+    <link rel="prev" title="3. Неформальное введение в Python" href="introduction.html" />
+    
+      
+      <script defer data-domain="docs.python.org" src="https://analytics.python.org/js/script.outbound-links.js"></script>
+      
+      <link rel="canonical" href="https://docs.python.org/3/tutorial/controlflow.html">
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+<link rel="stylesheet" href="../_static/pydoctheme_dark.css" media="(prefers-color-scheme: dark)" id="pydoctheme_dark_css">
+    <link rel="shortcut icon" type="image/png" href="../_static/py.svg">
+            <script type="text/javascript" src="../_static/copybutton.js"></script>
+            <script type="text/javascript" src="../_static/menu.js"></script>
+            <script type="text/javascript" src="../_static/search-focus.js"></script>
+            <script type="text/javascript" src="../_static/themetoggle.js"></script> 
+            <script type="text/javascript" src="../_static/rtd_switcher.js"></script>
+            <meta name="readthedocs-addons-api-version" content="1">
+
+  </head>
+<body>
+<div class="mobile-nav">
+    <input type="checkbox" id="menuToggler" class="toggler__input" aria-controls="navigation"
+           aria-pressed="false" aria-expanded="false" role="button" aria-label="Меню">
+    <nav class="nav-content" role="navigation">
+        <label for="menuToggler" class="toggler__label">
+            <span></span>
+        </label>
+        <span class="nav-items-wrapper">
+            <a href="https://www.python.org/" class="nav-logo">
+                <img src="../_static/py.svg" alt="Python logo">
+            </a>
+            <span class="version_switcher_placeholder"></span>
+            <form role="search" class="search" action="../search.html" method="get">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" class="search-icon">
+                    <path fill-rule="nonzero" fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 001.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 00-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 005.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+                </svg>
+                <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q">
+                <input type="submit" value="Поиск">
+            </form>
+        </span>
+    </nav>
+    <div class="menu-wrapper">
+        <nav class="menu" role="navigation" aria-label="main navigation">
+            <div class="language_switcher_placeholder"></div>
+            
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label>
+  <div>
+    <h3><a href="../contents.html">Оглавление</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">4. Больше инструментов управления потоком выполнения программы</a><ul>
+<li><a class="reference internal" href="#if-statements">4.1. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">if</span></code></a></li>
+<li><a class="reference internal" href="#for-statements">4.2. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a></li>
+<li><a class="reference internal" href="#the-range-function">4.3. Функция <code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li><a class="reference internal" href="#break-and-continue-statements">4.4. Инструкции <code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code> и <code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code></a></li>
+<li><a class="reference internal" href="#else-clauses-on-loops">4.5. <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code> ветви в циклах</a></li>
+<li><a class="reference internal" href="#pass-statements">4.6. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code></a></li>
+<li><a class="reference internal" href="#match-statements">4.7. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">match</span></code></a></li>
+<li><a class="reference internal" href="#defining-functions">4.8. Определение функций</a></li>
+<li><a class="reference internal" href="#more-on-defining-functions">4.9. Подробнее об определении функций</a><ul>
+<li><a class="reference internal" href="#default-argument-values">4.9.1. Значения аргументов по умолчанию</a></li>
+<li><a class="reference internal" href="#keyword-arguments">4.9.2. Именованные аргументы</a></li>
+<li><a class="reference internal" href="#special-parameters">4.9.3. Специальные параметры</a><ul>
+<li><a class="reference internal" href="#positional-or-keyword-arguments">4.9.3.1. Позиционные или именованные аргументы</a></li>
+<li><a class="reference internal" href="#positional-only-parameters">4.9.3.2. Только позиционные параметры</a></li>
+<li><a class="reference internal" href="#keyword-only-arguments">4.9.3.3. Только именованные аргументы</a></li>
+<li><a class="reference internal" href="#function-examples">4.9.3.4. Примеры функций</a></li>
+<li><a class="reference internal" href="#recap">4.9.3.5. Краткое повторение</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#arbitrary-argument-lists">4.9.4. Произвольные списки аргументов</a></li>
+<li><a class="reference internal" href="#unpacking-argument-lists">4.9.5. Распаковка списков аргументов</a></li>
+<li><a class="reference internal" href="#lambda-expressions">4.9.6. Лямбда-выражения</a></li>
+<li><a class="reference internal" href="#documentation-strings">4.9.7. Строки документации</a></li>
+<li><a class="reference internal" href="#function-annotations">4.9.8. Аннотации функций</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#intermezzo-coding-style">4.10. Отступление: стиль написания программ</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Предыдущий раздел</h4>
+    <p class="topless"><a href="introduction.html"
+                          title="предыдущая глава"><span class="section-number">3. </span>Неформальное введение в Python</a></p>
+  </div>
+  <div>
+    <h4>Следующий раздел</h4>
+    <p class="topless"><a href="datastructures.html"
+                          title="следующая глава"><span class="section-number">5. </span>Структуры данных</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Эта страница</h3>
+    <ul class="this-page-menu">
+      <li><a href="../bugs.html">Report a Bug</a></li>
+      <li>
+        <a href="https://github.com/python/cpython/blob/main/Doc/tutorial/controlflow.rst"
+            rel="nofollow">Исходный текст
+        </a>
+      </li>
+    </ul>
+  </div>
+        </nav>
+    </div>
+</div>
+
+  
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Навигация</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Алфавитный указатель"
+             accesskey="I">указатель</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Содержание модулей Python"
+             >модули</a> |</li>
+        <li class="right" >
+          <a href="datastructures.html" title="5. Структуры данных"
+             accesskey="N">вперёд</a> |</li>
+        <li class="right" >
+          <a href="introduction.html" title="3. Неформальное введение в Python"
+             accesskey="P">назад</a> |</li>
+
+          <li class="root-icon"><img src="../_static/py.svg" alt="Python logo" style="vertical-align: middle; margin-top: -1px"></li>
+          <li><a href="https://www.python.org/">Python</a> &#187;</li>
+          <li class="switchers">
+            <div class="language_switcher_placeholder"></div>
+            <div class="version_switcher_placeholder"></div>
+          </li>
+          <li>
+              
+          </li>
+    <li id="cpython-language-and-version">
+      <a href="../index.html">3.12.16 Documentation</a> &#187;
+    </li>
+
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Руководство по Python</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">4. </span>Больше инструментов управления потоком выполнения программы</a></li>
+                <li class="right">
+                    
+
+    <div class="inline-search" role="search">
+        <form class="inline-search" action="../search.html" method="get">
+          <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q" id="search-box">
+          <input type="submit" value="Поиск">
+        </form>
+    </div>
+                     |
+                </li>
+            <li class="right">
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label> |</li>
+            
+      </ul>
+    </div>    
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="more-control-flow-tools">
+<span id="tut-morecontrol"></span><h1 class="translated"><span class="section-number">4. </span>Больше инструментов управления потоком выполнения программы<a class="headerlink" href="#more-control-flow-tools" title="Ссылка на этот заголовок">¶</a></h1>
+<p class="translated">Помимо только что представленной инструкции <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">while</span></code></a>, Python использует ещё несколько, с которыми мы столкнёмся в этой главе.</p>
+<section id="if-statements">
+<span id="tut-if"></span><h2 class="translated"><span class="section-number">4.1. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">if</span></code><a class="headerlink" href="#if-statements" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Пожалуй, самый известный тип инструкции — это <a class="reference internal" href="../reference/compound_stmts.html#if"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">if</span></code></a>. Например:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Пожалуйста, введите целое число: "</span><span class="p">))</span>
+<span class="go">Пожалуйста, введите целое число: 42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Отрицательное число заменено нулём'</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">elif</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Ноль'</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">elif</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Единица'</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">else</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Больше единицы'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Больше единицы</span>
+</pre></div>
+</div>
+<p class="translated">В условной инструкции может быть несколько ветвей <a class="reference internal" href="../reference/compound_stmts.html#elif"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">elif</span></code></a> или не быть их. Ветка <a class="reference internal" href="../reference/compound_stmts.html#else"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code></a> также необязательна. Ключевое слово „<code class="xref std std-keyword docutils literal notranslate"><span class="pre">elif</span></code>“ — сокращение для „else if“ („иначе если“), оно позволяет избежать большого количества отступов. Последовательность <code class="xref std std-keyword docutils literal notranslate"><span class="pre">if</span></code> … <code class="xref std std-keyword docutils literal notranslate"><span class="pre">elif</span></code> … <code class="xref std std-keyword docutils literal notranslate"><span class="pre">elif</span></code> … заменяет инструкции <code class="docutils literal notranslate"><span class="pre">switch</span></code> и <code class="docutils literal notranslate"><span class="pre">case</span></code> в других языках.</p>
+<p class="translated">Если вы сравниваете одно и то же значение с несколькими константами или проверяете определенные типы или атрибуты, вам также может пригодиться инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">match</span></code>. Для получения более подробной информации см. <a class="reference internal" href="#tut-match"><span class="std std-ref">Инструкция match</span></a>.</p>
+</section>
+<section id="for-statements">
+<span id="tut-for"></span><h2 class="translated"><span class="section-number">4.2. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code><a class="headerlink" href="#for-statements" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated" id="index-0">В Python инструкция <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> немного отличается от того, к чему вы могли привыкнуть в C или Pascal. Вместо того, чтобы всегда перебирать арифметическую прогрессию чисел (как в Pascal) или давать пользователю возможность самому задавать шаг итерации и условие остановки (как в C), инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code> в Python перебирает элементы любой последовательности (списка или строки) в том порядке, в котором они в ней расположены. Например (совершенно случайно подобрано):</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Измеряем несколько строк:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'кот'</span><span class="p">,</span> <span class="s1">'окно'</span><span class="p">,</span> <span class="s1">'выбросить'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>
+<span class="gp">...</span>
+<span class="go">кот 3</span>
+<span class="go">окно 4</span>
+<span class="go">выбросить 9</span>
+</pre></div>
+</div>
+<p class="translated">Правильно написать цикл, изменяющий коллекцию во время её обхода, бывает трудно. Обычно гораздо проще пройтись по копии коллекции или создать новую:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Создать пример коллекции</span>
+<span class="n">users</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Hans'</span><span class="p">:</span> <span class="s1">'активен'</span><span class="p">,</span> <span class="s1">'Éléonore'</span><span class="p">:</span> <span class="s1">'неактивна'</span><span class="p">,</span> <span class="s1">'景太郎'</span><span class="p">:</span> <span class="s1">'активен'</span><span class="p">}</span>
+
+<span class="c1"># Стратегия: итерироваться по копии</span>
+<span class="k">for</span> <span class="n">user</span><span class="p">,</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">users</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s1">'неактивна'</span><span class="p">:</span>
+        <span class="k">del</span> <span class="n">users</span><span class="p">[</span><span class="n">user</span><span class="p">]</span>
+
+<span class="c1"># Стратегия: создать новую коллекцию</span>
+<span class="n">active_users</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">user</span><span class="p">,</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">users</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s1">'активен'</span><span class="p">:</span>
+        <span class="n">active_users</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="n">status</span>
+</pre></div>
+</div>
+</section>
+<section id="the-range-function">
+<span id="tut-range"></span><h2 class="translated"><span class="section-number">4.3. </span>Функция <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a><a class="headerlink" href="#the-range-function" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Если вам нужно перебрать последовательность чисел, то пригодится встроенная функция <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a>. Она генерирует арифметические прогрессии:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">0</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">3</span>
+<span class="go">4</span>
+</pre></div>
+</div>
+<p class="translated">Предоставленная «конечная точка» никогда не входит в сгенерированную последовательность; <code class="docutils literal notranslate"><span class="pre">range(10)</span></code> сгенерирует 10 значений, индексы элементов последовательности длиной равной 10. Также возможно начать диапазон с другого числа или указать другое приращение (даже отрицательное; иногда это называется «шагом»):</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="go">[5, 6, 7, 8, 9]</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">[0, 3, 6, 9]</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">))</span>
+<span class="go">[-10, -40, -70]</span>
+</pre></div>
+</div>
+<p class="translated">Чтобы перебрать индексы последовательности, можно соединить функции <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a> и <a class="reference internal" href="../library/functions.html#len" title="len"><code class="xref py py-func docutils literal notranslate"><span class="pre">len()</span></code></a> следующим образом:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'У'</span><span class="p">,</span> <span class="s1">'Мэри'</span><span class="p">,</span> <span class="s1">'была'</span><span class="p">,</span> <span class="s1">'маленькая'</span><span class="p">,</span> <span class="s1">'овечка'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">...</span>
+<span class="go">0 У</span>
+<span class="go">1 Мэри</span>
+<span class="go">2 была</span>
+<span class="go">3 маленькая</span>
+<span class="go">4 овечка</span>
+</pre></div>
+</div>
+<p class="translated">В большинстве подобных случаев функция <a class="reference internal" href="../library/functions.html#enumerate" title="enumerate"><code class="xref py py-func docutils literal notranslate"><span class="pre">enumerate()</span></code></a> более удобна, см. <a class="reference internal" href="datastructures.html#tut-loopidioms"><span class="std std-ref">Техники перебора</span></a>.</p>
+<p class="translated">Если вы просто печатаете функцию range, происходит странная вещь:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">range(0, 10)</span>
+</pre></div>
+</div>
+<p class="translated">В множестве случаев объект, который возвращается функцией <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a>, ведёт себя как список, но в действительности он списком не является. Это объект, который возвращает следующий элемент последовательности, когда он действительно нужен в процессе итерации, таким образом сохраняется память, потому что список на самом деле не составляется.</p>
+<p class="untranslated">We say such an object is <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a>, that is, suitable as a target for
+functions and constructs that expect something from which they can
+obtain successive items until the supply is exhausted.  We have seen that
+the <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> statement is such a construct, while an example of a function
+that takes an iterable is <a class="reference internal" href="../library/functions.html#sum" title="sum"><code class="xref py py-func docutils literal notranslate"><span class="pre">sum()</span></code></a>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">sum</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>  <span class="c1"># 0 + 1 + 2 + 3</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+<p class="untranslated">Later we will see more functions that return iterables and take iterables as
+arguments.  In chapter <a class="reference internal" href="datastructures.html#tut-structures"><span class="std std-ref">Структуры данных</span></a>, we will discuss in more detail about
+<a class="reference internal" href="../library/stdtypes.html#list" title="list"><code class="xref py py-func docutils literal notranslate"><span class="pre">list()</span></code></a>.</p>
+</section>
+<section id="break-and-continue-statements">
+<span id="tut-break"></span><h2 class="translated"><span class="section-number">4.4. </span>Инструкции <code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code> и <code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code><a class="headerlink" href="#break-and-continue-statements" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Инструкция <a class="reference internal" href="../reference/simple_stmts.html#break"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code></a> прерывает выполнение самого внутреннего цикла <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> или <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">while</span></code></a>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> equals </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">n</span><span class="o">//</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">... </span>            <span class="k">break</span>
+<span class="gp">...</span>
+<span class="go">4 equals 2 * 2</span>
+<span class="go">6 equals 2 * 3</span>
+<span class="go">8 equals 2 * 4</span>
+<span class="go">9 equals 3 * 3</span>
+</pre></div>
+</div>
+<p class="translated">Инструкция <a class="reference internal" href="../reference/simple_stmts.html#continue"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code></a> переходит к следующей итерации цикла:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">if</span> <span class="n">num</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Найдено чётное число </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="k">continue</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Найдено нечётное число </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Найдено чётное число 2</span>
+<span class="go">Найдено нечётное число 3</span>
+<span class="go">Найдено чётное число 4</span>
+<span class="go">Найдено нечётное число 5</span>
+<span class="go">Найдено чётное число 6</span>
+<span class="go">Найдено нечётное число 7</span>
+<span class="go">Найдено чётное число 8</span>
+<span class="go">Найдено нечётное число 9</span>
+</pre></div>
+</div>
+</section>
+<section id="else-clauses-on-loops">
+<span id="break-and-continue-statements-and-else-clauses-on-loops"></span><span id="tut-for-else"></span><h2 class="translated"><span class="section-number">4.5. </span><code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code> ветви в циклах<a class="headerlink" href="#else-clauses-on-loops" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">В цикле <code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code> или <code class="xref std std-keyword docutils literal notranslate"><span class="pre">while</span></code> инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code> может сочетаться с ветвью <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code>. Если цикл завершается без выполнения <code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code>, выполняется ветвь <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code>.</p>
+<p class="translated">В цикле <a class="reference internal" href="../reference/compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> ветвь <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code> выполняется после последней итерации, то есть, если не произошло прерывания.</p>
+<p class="translated">В цикле <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">while</span></code></a> она выполняется, когда условие цикла становится ложным.</p>
+<p class="translated">В любом типе цикла ветвь <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code> <strong>не</strong> выполняется, если цикл был прерван с помощью <a class="reference internal" href="../reference/simple_stmts.html#break"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code></a>. Конечно, другие способы досрочного завершения цикла, такие как <a class="reference internal" href="../reference/simple_stmts.html#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> или возбуждение исключения, также пропустят выполнение ветви <a class="reference internal" href="../reference/compound_stmts.html#else"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code></a>.</p>
+<p class="translated">Это показано в следующем циклом <code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code>, который ищет простые числа:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="gp">... </span>        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">... </span>            <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s1">'равно'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">,</span> <span class="n">n</span><span class="o">//</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">... </span>            <span class="k">break</span>
+<span class="gp">... </span>    <span class="k">else</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="c1">#  цикл завершился, не найдя делителя</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s1">' — простое число'</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">2 — простое число</span>
+<span class="go">3 — простое число</span>
+<span class="go">4 равно 2 * 2</span>
+<span class="go">5 — простое число</span>
+<span class="go">6 равно 2 * 3</span>
+<span class="go">7 — простое число</span>
+<span class="go">8 равно 2 * 4</span>
+<span class="go">9 равно 3 * 3</span>
+</pre></div>
+</div>
+<p class="translated">(Да, это правильный код. Посмотрите внимательно: ветвь <code class="docutils literal notranslate"><span class="pre">else</span></code> относится к циклу <code class="docutils literal notranslate"><span class="pre">for</span></code>, а не к инструкции <code class="docutils literal notranslate"><span class="pre">if</span></code>.)</p>
+<p class="translated">Один из способов понять ветвь else в цикле — представить её в паре с инструкцией <code class="docutils literal notranslate"><span class="pre">if</span></code> внутри цикла. По мере выполнения цикла будет выполняться последовательность действий типа if/if/if/else. <code class="docutils literal notranslate"><span class="pre">if</span></code> находится внутри цикла и встречается несколько раз. Если условие когда-либо будет истинным, произойдет прерывание цикла с помощью <code class="docutils literal notranslate"><span class="pre">break</span></code>. Если условие никогда не будет истинным, то будет выполнена ветвь <code class="docutils literal notranslate"><span class="pre">else</span></code> вне цикла.</p>
+<p class="translated">При использовании с циклом ветвь <code class="docutils literal notranslate"><span class="pre">else</span></code> имеет больше общего с ветвью <code class="docutils literal notranslate"><span class="pre">else</span></code> инструкции <a class="reference internal" href="../reference/compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">try</span></code></a>, чем с инструкцией <code class="docutils literal notranslate"><span class="pre">if</span></code>. Ветвь <code class="docutils literal notranslate"><span class="pre">else</span></code> инструкции <code class="docutils literal notranslate"><span class="pre">try</span></code> выполняется, когда не возникло исключение, а ветвь <code class="docutils literal notranslate"><span class="pre">else</span></code> цикла выполняется, когда не произошло <code class="docutils literal notranslate"><span class="pre">break</span></code>. Дополнительную информацию об инструкции <code class="docutils literal notranslate"><span class="pre">try</span></code> и исключениях см. в разделе <a class="reference internal" href="errors.html#tut-handling"><span class="std std-ref">Обработка исключений</span></a>.</p>
+</section>
+<section id="pass-statements">
+<span id="tut-pass"></span><h2 class="translated"><span class="section-number">4.6. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code><a class="headerlink" href="#pass-statements" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Инструкция <a class="reference internal" href="../reference/simple_stmts.html#pass"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code></a> ничего не делает. Её можно использовть, когда инструкция требуется в соответствии с синтаксисом, но программа при этом не должна ничего делать. Например:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">pass</span>  <span class="c1">#  Ожидание прерывания с клавиатуры (Ctrl+C)</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+<p class="translated">Это часто применяется для создания минимальных классов:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">MyEmptyClass</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">pass</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+<p class="translated">Другое применение инструкции <a class="reference internal" href="../reference/simple_stmts.html#pass"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code></a> — заглушка для тела функции или ветки условной инструкции, когда вы работаете над новым кодом. Это позволяет думаю о коде на более высоком, абстрактном уровне. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code> просто игнорируется:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">initlog</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">pass</span>   <span class="c1"># Не забыть реализовать это!</span>
+<span class="gp">...</span>
+</pre></div>
+</div>
+</section>
+<section id="match-statements">
+<span id="tut-match"></span><h2 class="translated"><span class="section-number">4.7. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">match</span></code><a class="headerlink" href="#match-statements" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="untranslated">A <a class="reference internal" href="../reference/compound_stmts.html#match"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">match</span></code></a> statement takes an expression and compares its value to successive
+patterns given as one or more case blocks.  This is superficially
+similar to a switch statement in C, Java or JavaScript (and many
+other languages), but it’s more similar to pattern matching in
+languages like Rust or Haskell. Only the first pattern that matches
+gets executed and it can also extract components (sequence elements
+or object attributes) from the value into variables.</p>
+<p class="translated">Самая простая форма сравнивает сопоставляемое значение с одним или несколькими литералами:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">http_error</span><span class="p">(</span><span class="n">status</span><span class="p">):</span>
+    <span class="k">match</span> <span class="n">status</span><span class="p">:</span>
+        <span class="k">case</span> <span class="mi">400</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Некорректный запрос"</span>
+        <span class="k">case</span> <span class="mi">404</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Не найдено"</span>
+        <span class="k">case</span> <span class="mi">418</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Я — чайник"</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Что-то не так с интернетом"</span>
+</pre></div>
+</div>
+<p class="untranslated">Note the last block: the «variable name» <code class="docutils literal notranslate"><span class="pre">_</span></code> acts as a <em>wildcard</em> and
+never fails to match. If no case matches, none of the branches is executed.</p>
+<p class="translated">Можно объединять несколько литералов в одном шаблоне, используя <code class="docutils literal notranslate"><span class="pre">|</span></code> («или»):</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span> <span class="mi">401</span> <span class="o">|</span> <span class="mi">403</span> <span class="o">|</span> <span class="mi">404</span><span class="p">:</span>
+    <span class="k">return</span> <span class="s2">"Доступ запрещён"</span>
+</pre></div>
+</div>
+<p class="translated">Шаблоны могут выглядеть как присваивания с распаковкой и использоваться для привязки переменных:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># point — это кортеж (x, y)</span>
+<span class="k">match</span> <span class="n">point</span><span class="p">:</span>
+    <span class="k">case</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Начало координат"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Y=</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"X=</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"X=</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">, Y=</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Это не точка"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Изучите это внимательно! Первый шаблон имеет два литерала, и его можно рассматривать как расширение шаблона литералов, показанного выше. Но следующие два шаблона объединяют литерал и переменную, а переменная <em>привязывается</em> к значению из сопоставляемого объекта (<code class="docutils literal notranslate"><span class="pre">point</span></code>). Четвёртый шаблон захватывает два значения, что делает его концептуально похожим на присваивание с распаковкой <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span> <span class="pre">=</span> <span class="pre">point</span></code>.</p>
+<p class="translated">Если вы используете классы для структурирования своих данных, вы можете использовать имя класса, за которым следует список аргументов, напоминающий конструктор, но с возможностью захвата атрибутов в переменные:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">where_is</span><span class="p">(</span><span class="n">point</span><span class="p">):</span>
+    <span class="k">match</span> <span class="n">point</span><span class="p">:</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Начало координат"</span><span class="p">)</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Y=</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"X=</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">case</span> <span class="n">Point</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Где-то в другом месте"</span><span class="p">)</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Это не точка"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Вы можете использовать позиционные параметры с некоторыми встроенными классами, которые обеспечивают порядок их атрибутов (например, классов данных). Вы также можете явно задать определенное положение атрибутов в шаблонах, установив в своих классах специальный атрибут <code class="docutils literal notranslate"><span class="pre">__match_args__</span></code>. Если для него установлено значение («x», «y»), все следующие шаблоны эквивалентны (и все они привязывают атрибут <code class="docutils literal notranslate"><span class="pre">y</span></code> к переменной <code class="docutils literal notranslate"><span class="pre">var</span></code>):</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span>
+<span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">var</span><span class="p">)</span>
+<span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">var</span><span class="p">)</span>
+<span class="n">Point</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">var</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Рекомендуется читать шаблоны так, будто это расширенная форма того, что можно записать слева в присваивании, — чтобы понять, каким переменным какое значение будет присвоено. Только отдельные имена (как <code class="docutils literal notranslate"><span class="pre">var</span></code> выше) связываются инструкцией match. Имена в точечной нотации (например, <code class="docutils literal notranslate"><span class="pre">foo.bar</span></code>), имена атрибутов (<code class="docutils literal notranslate"><span class="pre">x=</span></code> и <code class="docutils literal notranslate"><span class="pre">y=</span></code> выше) или имена классов (распознаваемые по скобкам «(…)» после них, например <code class="docutils literal notranslate"><span class="pre">Point</span></code> выше) никогда не связываются.</p>
+<p class="translated">Шаблоны могут быть произвольно вложены. Например, если у нас есть короткий список точек с добавленным <code class="docutils literal notranslate"><span class="pre">__match_args__</span></code>, мы могли бы сопоставить его следующим образом:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
+    <span class="n">__match_args__</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+
+<span class="k">match</span> <span class="n">points</span><span class="p">:</span>
+    <span class="k">case</span> <span class="p">[]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Нет точек"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Начало координат"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Одна точка </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y2</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Две точки на оси Y: </span><span class="si">{</span><span class="n">y1</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Что-то другое"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Мы можем добавить в шаблон выражение if, известное как «охранное условие». Если это условие ложно, <code class="docutils literal notranslate"><span class="pre">match</span></code> переходит к следующему блоку case. Обратите внимание, что захват значения происходит до  проверки охранного условия:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">match</span> <span class="n">point</span><span class="p">:</span>
+    <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">y</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Точка на диагонали: Y = X = </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Не на диагонали"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Несколько других ключевых особенностей этой инструкции:</p>
+<ul>
+<li><p class="translated">Как и при распаковке, шаблоны кортежей и списков имеют одинаковую семантику и сопоставляются с любыми последовательностями. Однако строки и итераторы под такие шаблоны не подходят.</p></li>
+<li><p class="translated">Шаблоны последовательностей поддерживают расширенную распаковку: <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">*rest]</span></code> и <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">*rest)</span></code> работают аналогично присваиванию с распаковкой. Имя после <code class="docutils literal notranslate"><span class="pre">*</span></code> также может быть <code class="docutils literal notranslate"><span class="pre">_</span></code>, поэтому <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">*_)</span></code> соответствует последовательности, состоящей как минимум из двух элементов, без привязки остальных элементов.</p></li>
+<li><p class="translated">Шаблоны сопоставления: <code class="docutils literal notranslate"><span class="pre">{&quot;bandwidth&quot;:</span> <span class="pre">b,</span> <span class="pre">&quot;latency&quot;:</span> <span class="pre">l}</span></code> захватывает значения <code class="docutils literal notranslate"><span class="pre">&quot;bandwidth&quot;</span></code> и <code class="docutils literal notranslate"><span class="pre">&quot;latency&quot;</span></code> из словаря. В отличие от шаблонов последовательности, дополнительные ключи игнорируются. Также поддерживается распаковка типа <code class="docutils literal notranslate"><span class="pre">**rest</span></code>. (Но <code class="docutils literal notranslate"><span class="pre">**_</span></code> было бы лишним, поэтому запрещено.)</p></li>
+<li><p class="translated">Подшаблоны можно захватывать с помощью ключевого слова <code class="docutils literal notranslate"><span class="pre">as</span></code>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span> <span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">)</span> <span class="k">as</span> <span class="n">p2</span><span class="p">):</span> <span class="o">...</span>
+</pre></div>
+</div>
+<p class="translated">захватит второй элемент последовательности как <code class="docutils literal notranslate"><span class="pre">p2</span></code> (пока входные данные представляют собой последовательность из двух точек)</p>
+</li>
+<li><p class="translated">Большинство литералов сравниваются с помощью равенства, однако одиночные элементы <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">False</span></code> и <code class="docutils literal notranslate"><span class="pre">None</span></code> сравниваются на идентичность.</p></li>
+<li><p class="untranslated">Patterns may use named constants.  These must be dotted names
+to prevent them from being interpreted as capture variable:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Color</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+    <span class="n">RED</span> <span class="o">=</span> <span class="s1">'red'</span>
+    <span class="n">GREEN</span> <span class="o">=</span> <span class="s1">'green'</span>
+    <span class="n">BLUE</span> <span class="o">=</span> <span class="s1">'blue'</span>
+
+<span class="n">color</span> <span class="o">=</span> <span class="n">Color</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Введите ваш выбор of 'red', 'blue' или 'green': "</span><span class="p">))</span>
+
+<span class="k">match</span> <span class="n">color</span><span class="p">:</span>
+    <span class="k">case</span> <span class="n">Color</span><span class="o">.</span><span class="n">RED</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Я вижу красный!"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">Color</span><span class="o">.</span><span class="n">GREEN</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Трава зелёная"</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">Color</span><span class="o">.</span><span class="n">BLUE</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Похоже, накрыла голубая хандра :("</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p class="translated">Более подробное объяснение и дополнительные примеры можно найти в <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0636/"><strong>PEP 636</strong></a>, написанном в формате учебного пособия.</p>
+</section>
+<section id="defining-functions">
+<span id="tut-functions"></span><h2 class="translated"><span class="section-number">4.8. </span>Определение функций<a class="headerlink" href="#defining-functions" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Мы можем создать функцию, которая будет выводить ряд Фибоначчи до произвольной границы:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>    <span class="c1"># вывести ряд Фибоначчи меньше n</span>
+<span class="gp">... </span><span class="w">    </span><span class="sd">"""Вывести ряд Фибоначчи для чисел, меньших n."""</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">... </span>    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">()</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Теперь вызовем только что определённую функцию:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">2000</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597</span>
+</pre></div>
+</div>
+<p class="translated" id="index-2">Ключевое слово <a class="reference internal" href="../reference/compound_stmts.html#def"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">def</span></code></a> вводит <em>определение</em> функции. За ним должны следовать имя функции и заключённый в скобки список формальных параметров. Инструкции, составляющие тело функции, начинаются со следующей строки и должны быть оформлены с отступом.</p>
+<p class="translated">Первой инструкцией в теле функции может быть строковый литерал. Такой литерал является строкой документации функции, или <em class="dfn">docstring</em>. (Подробнее о docstring см. в разделе <a class="reference internal" href="#tut-docstrings"><span class="std std-ref">Строки документации</span></a>.) Существуют инструменты, которые используют docstring для автоматической генерации онлайн- или печатной документации, а также для интерактивного просмотра кода. Поэтому полезно включать docstring в создаваемые вами функции — сделайте это хорошей привычкой.</p>
+<p class="translated"><em>Выполнение</em> функции создаёт новую таблицу символов, используемую для локальных переменных функции. Точнее, все присваивания переменных в функции записывают значение в локальную таблицу символов. При обращении к переменной Python сначала ищет её в локальной таблице, затем — в локальных таблицах окружающих функций, потом — в глобальной таблице, и наконец — в таблице встроенных имён. Таким образом, глобальным переменным и переменным окружающих функций нельзя напрямую присвоить значение внутри функции (за исключением случаев, когда глобальные переменные объявлены в инструкции <a class="reference internal" href="../reference/simple_stmts.html#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> или переменные внешних функций — в инструкции <a class="reference internal" href="../reference/simple_stmts.html#nonlocal"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code></a>), хотя на них можно ссылаться.</p>
+<p class="translated">Фактические параметры (аргументы) вызова функции помещаются в локальную таблицу символов вызываемой функции при её вызове; таким образом, аргументы передаются <em>по значению</em> (где <em>значением</em> всегда является <em>ссылка</em> на объект, а не сам объект). <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> Когда функция вызывает другую функцию или рекурсивно вызывает саму себя, для каждого такого вызова создаётся новая локальная таблица символов.</p>
+<p class="translated">Определение функции связывает её имя с объектом функции в текущей таблице символов. Интерпретатор распознаёт объект, на который указывает это имя, как определённую пользователем функцию. Другие имена также могут указывать на тот же объект функции и использоваться для обращения к ней:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span>
+<span class="go">&lt;function fib at 10042ed0&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">fib</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="go">0 1 1 2 3 5 8 13 21 34 55 89</span>
+</pre></div>
+</div>
+<p class="translated">Если вы приходите из других языков, то можете возразить, что <code class="docutils literal notranslate"><span class="pre">fib</span></code> — это не функция, а процедура, поскольку она не возвращает значение. На самом деле даже функции без инструкции <a class="reference internal" href="../reference/simple_stmts.html#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> возвращают значение — хоть и довольно скучное. Это значение называется <code class="docutils literal notranslate"><span class="pre">None</span></code> (это встроенное имя). Обычно интерпретатор не выводит <code class="docutils literal notranslate"><span class="pre">None</span></code>, если это было бы единственным выводом. Но если очень нужно, вы можете увидеть его с помощью <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code></a>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fib</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="go">None</span>
+</pre></div>
+</div>
+<p class="translated">Написать функцию, которая возвращает список чисел ряда Фибоначчи, вместо того, чтобы печатать его, просто:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">fib2</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>  <span class="c1"># вернуть ряд Фибоначчи до n</span>
+<span class="gp">... </span><span class="w">    </span><span class="sd">"""Вернуть список, содержащий ряд Фибоначчи до n."""</span>
+<span class="gp">... </span>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">... </span>    <span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+<span class="gp">... </span>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>    <span class="c1"># см. ниже</span>
+<span class="gp">... </span>        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">result</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f100</span> <span class="o">=</span> <span class="n">fib2</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>    <span class="c1"># вызвать</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f100</span>                <span class="c1"># вывести результат</span>
+<span class="go">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]</span>
+</pre></div>
+</div>
+<p class="translated">Этот пример, как обычно, демонстрирует некоторые новые возможности Python:</p>
+<ul class="simple">
+<li><p class="translated">Инструкция <a class="reference internal" href="../reference/simple_stmts.html#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> возвращает значение из функции. <code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code> без выражения возвращает <code class="docutils literal notranslate"><span class="pre">None</span></code>. Достижение конца функции также возвращает <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p class="untranslated">The statement <code class="docutils literal notranslate"><span class="pre">result.append(a)</span></code> calls a <em>method</em> of the list object
+<code class="docutils literal notranslate"><span class="pre">result</span></code>.  A method is a function that „belongs“ to an object and is named
+<code class="docutils literal notranslate"><span class="pre">obj.methodname</span></code>, where <code class="docutils literal notranslate"><span class="pre">obj</span></code> is some object (this may be an expression),
+and <code class="docutils literal notranslate"><span class="pre">methodname</span></code> is the name of a method that is defined by the object’s type.
+Different types define different methods.  Methods of different types may have
+the same name without causing ambiguity.  (It is possible to define your own
+object types and methods, using <em>classes</em>, see <a class="reference internal" href="classes.html#tut-classes"><span class="std std-ref">Классы</span></a>)
+The method <code class="xref py py-meth docutils literal notranslate"><span class="pre">append()</span></code> shown in the example is defined for list objects; it
+adds a new element at the end of the list.  In this example it is equivalent to
+<code class="docutils literal notranslate"><span class="pre">result</span> <span class="pre">=</span> <span class="pre">result</span> <span class="pre">+</span> <span class="pre">[a]</span></code>, but more efficient.</p></li>
+</ul>
+</section>
+<section id="more-on-defining-functions">
+<span id="tut-defining"></span><h2 class="translated"><span class="section-number">4.9. </span>Подробнее об определении функций<a class="headerlink" href="#more-on-defining-functions" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="translated">Также возможно определять функции с переменным количеством аргументов. Есть три формы, которые можно комбинировать.</p>
+<section id="default-argument-values">
+<span id="tut-defaultargs"></span><h3 class="translated"><span class="section-number">4.9.1. </span>Значения аргументов по умолчанию<a class="headerlink" href="#default-argument-values" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Наиболее полезная форма — указать значение по умолчанию для одного или нескольких аргументов. Это создаёт функцию, которую можно вызвать с меньшим количеством аргументов,  чем предусмотрено её определением. Например:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_ok</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">retries</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">reminder</span><span class="o">=</span><span class="s1">'Пожалуйста, попробуйте ещё раз!'</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">reply</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">reply</span> <span class="ow">in</span> <span class="p">{</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'ye'</span><span class="p">,</span> <span class="s1">'yes'</span><span class="p">}:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">reply</span> <span class="ow">in</span> <span class="p">{</span><span class="s1">'n'</span><span class="p">,</span> <span class="s1">'no'</span><span class="p">,</span> <span class="s1">'nop'</span><span class="p">,</span> <span class="s1">'nope'</span><span class="p">}:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">retries</span> <span class="o">=</span> <span class="n">retries</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">retries</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'некорректный ответ пользователя'</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">reminder</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Эту функцию можно вызвать несколькими способами:</p>
+<ul class="simple">
+<li><p class="translated">давая только обязательный аргумент: <code class="docutils literal notranslate"><span class="pre">ask_ok('Вы</span> <span class="pre">действительно</span> <span class="pre">хотите</span> <span class="pre">выйти?')</span></code></p></li>
+<li><p class="translated">передавая один из необязательных аргументов: <code class="docutils literal notranslate"><span class="pre">ask_ok('ОК,</span> <span class="pre">чтобы</span> <span class="pre">перезаписать</span> <span class="pre">файл?',</span> <span class="pre">2)</span></code></p></li>
+<li><p class="translated">или даже приведя все аргументы: <code class="docutils literal notranslate"><span class="pre">ask_ok('ОК</span> <span class="pre">перезаписать</span> <span class="pre">файл?',</span> <span class="pre">2,</span> <span class="pre">'Давай,</span> <span class="pre">только</span> <span class="pre">да</span> <span class="pre">или</span> <span class="pre">нет!')</span></code></p></li>
+</ul>
+<p class="translated">В этом примере также представлено ключевое слово <a class="reference internal" href="../reference/expressions.html#in"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">in</span></code></a>. Это проверяет, содержит ли последовательность определенное значение.</p>
+<p class="translated">Значения по умолчанию вычисляются в момент создания функции в области её <em>определения</em>, так что:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">i</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="n">i</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+
+<span class="n">i</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="n">f</span><span class="p">()</span>
+</pre></div>
+</div>
+<p class="translated">напечатает <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p>
+<p class="translated"><strong>Важное предупреждение:</strong> Значение параметра по умолчанию вычисляется только один раз. Это имеет значение, когда значением по умолчанию является изменяемый объект, такой как список, словарь или экземпляры большинства классов. Например, следующая функция аккумулирует аргументы, передаваемые ей при последующих вызовах:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">L</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="n">L</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">L</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="translated">будет напечатано</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</pre></div>
+</div>
+<p class="translated">Если вы не хотите, чтобы значение по умолчанию сохранялось между вызовами, вы можете писать функцию так:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">L</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">L</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">L</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">L</span>
+</pre></div>
+</div>
+</section>
+<section id="keyword-arguments">
+<span id="tut-keywordargs"></span><h3 class="translated"><span class="section-number">4.9.2. </span>Именованные аргументы<a class="headerlink" href="#keyword-arguments" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Функции также можно вызывать с использованием <a class="reference internal" href="../glossary.html#term-keyword-argument"><span class="xref std std-term">именованных аргументов</span></a> вида <code class="docutils literal notranslate"><span class="pre">kwarg=value</span></code>. Например, следующая функция:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s1">'окоченевший'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'вжух'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'норвежский голубой'</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- Этот попугай бы не"</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"если пропустить через него"</span><span class="p">,</span> <span class="n">voltage</span><span class="p">,</span> <span class="s2">"вольт."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- Прекрасное оперение у"</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- Он"</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="s2">"!"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">принимает один обязательный аргумент (<code class="docutils literal notranslate"><span class="pre">voltage</span></code>) и три дополнительных аргумента (<code class="docutils literal notranslate"><span class="pre">state</span></code>, <code class="docutils literal notranslate"><span class="pre">action</span></code> и <code class="docutils literal notranslate"><span class="pre">type</span></code>). Эту функцию можно вызвать любым из следующих способов:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">parrot</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>                                          <span class="c1"># 1 позиционный аргумент</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>                                  <span class="c1"># 1 именованный аргумент</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'ВЖУУУУХ'</span><span class="p">)</span>             <span class="c1"># 2 именованных аргумента</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s1">'ВЖУУУУХ'</span><span class="p">,</span> <span class="n">voltage</span><span class="o">=</span><span class="mi">1000000</span><span class="p">)</span>             <span class="c1"># 2 именованных аргумента</span>
+<span class="n">parrot</span><span class="p">(</span><span class="s1">'миллион'</span><span class="p">,</span> <span class="s1">'лишён жизни'</span><span class="p">,</span> <span class="s1">'прыжок'</span><span class="p">)</span>         <span class="c1"># 3 позиционных аргумента</span>
+<span class="n">parrot</span><span class="p">(</span><span class="s1">'тысяча'</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s1">'протянул ноги'</span><span class="p">)</span>  <span class="c1"># 1 позиционный, 1 именованный</span>
+</pre></div>
+</div>
+<p class="translated">но все следующие вызовы будут недействительны:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">parrot</span><span class="p">()</span>                     <span class="c1"># отсутствует обязательный аргумент</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="s1">'мёртв'</span><span class="p">)</span>  <span class="c1"># позиционный аргумент после именованного</span>
+<span class="n">parrot</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="n">voltage</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span>     <span class="c1"># повторяющееся значение для одного аргумента</span>
+<span class="n">parrot</span><span class="p">(</span><span class="n">actor</span><span class="o">=</span><span class="s1">'John Cleese'</span><span class="p">)</span>  <span class="c1"># неизвестный именованный аргумент</span>
+</pre></div>
+</div>
+<p class="translated">При вызове функции именованные аргументы должны следовать за позиционными аргументами. Все передаваемые именованные аргументы должны соответствовать одному из аргументов, принимаемых функцией (например, <code class="docutils literal notranslate"><span class="pre">actor</span></code> не является допустимым аргументом для функции <code class="docutils literal notranslate"><span class="pre">parrot</span></code>), и их порядок не важен. Это относится и к обязательным параметрам (например, <code class="docutils literal notranslate"><span class="pre">parrot(напряжение=1000)</span></code> тоже допустимо). Ни один аргумент не может принимать значение более одного раза. Вот пример, который не работает из-за этого ограничения:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">function</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">pass</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">function</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">function() got multiple values for argument 'a'</span>
+</pre></div>
+</div>
+<p class="translated">Когда в определении функции присутствует последний формальный параметр вида <code class="docutils literal notranslate"><span class="pre">**name</span></code>, он получает словарь (см. <a class="reference internal" href="../library/stdtypes.html#typesmapping"><span class="std std-ref">Mapping Types — dict</span></a>), содержащий все именованные аргументы, кроме тех, что соответствуют формальным параметрам. Это можно комбинировать с формальным параметром вида <code class="docutils literal notranslate"><span class="pre">*name</span></code> (описан в следующем подразделе), который получает <a class="reference internal" href="datastructures.html#tut-tuples"><span class="std std-ref">кортеж</span></a> позиционных аргументов кроме явно перечисленных среди формальных параметров. (<code class="docutils literal notranslate"><span class="pre">*name</span></code> должен стоять перед <code class="docutils literal notranslate"><span class="pre">**name</span></code>). Например, если определить функцию так:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cheeseshop</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="o">*</span><span class="n">arguments</span><span class="p">,</span> <span class="o">**</span><span class="n">keywords</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- У вас есть"</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="s2">"?"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- Извините, у нас закончился весь"</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">arguments</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">kw</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">keywords</span><span class="p">[</span><span class="n">kw</span><span class="p">])</span>
+</pre></div>
+</div>
+<p class="translated">Это можно было бы вызвать так:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">cheeseshop</span><span class="p">(</span><span class="s2">"Лимбургер"</span><span class="p">,</span> <span class="s2">"Он очень жидкий, сэр."</span><span class="p">,</span>
+           <span class="s2">"Он действительно ОЧЕНЬ, ОЧЕНЬ жидкий, сэр."</span><span class="p">,</span>
+           <span class="n">shopkeeper</span><span class="o">=</span><span class="s2">"Майкл Пэйлин"</span><span class="p">,</span>
+           <span class="n">client</span><span class="o">=</span><span class="s2">"Джон Клиз"</span><span class="p">,</span>
+           <span class="n">sketch</span><span class="o">=</span><span class="s2">"Скетч «Сырная лавка»"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">и, конечно же, он напечатает:</p>
+<div class="translated highlight-none notranslate"><div class="highlight"><pre><span></span>-- У вас есть Лимбургер ?
+-- Извините, у нас закончился весь Лимбургер
+Он очень жидкий, сэр.
+Он действительно ОЧЕНЬ, ОЧЕНЬ жидкий, сэр.
+----------------------------------------
+shopkeeper : Майкл Пэйлин
+client : Джон Клиз
+sketch : Скетч «Сырная лавка»
+</pre></div>
+</div>
+<p class="translated">Обратите внимание, что порядок, в котором выводятся именованные аргументы, гарантированно совпадают с порядком, в котором они были указаны при вызове функции.</p>
+</section>
+<section id="special-parameters">
+<h3 class="translated"><span class="section-number">4.9.3. </span>Специальные параметры<a class="headerlink" href="#special-parameters" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">По умолчанию аргументы в Python можно передавать либо по позиции, либо явно по имени. В целях читаемости и эффективности бывает полезно ограничить способы передачи аргументов, чтобы разработчику было достаточно взглянуть на определение функции и понять, как именно должны передаваться параметры: только по позиции, по позиции или имени, или только по имени.</p>
+<p class="translated">Определение функции может выглядеть так:</p>
+<div class="translated highlight-none notranslate"><div class="highlight"><pre><span></span>def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):
+      -----------    ----------     ----------
+        |             |                  |
+        |        Позиционные или именованные   |
+        |                                - Только именованные
+         -- Только позиционные
+</pre></div>
+</div>
+<p class="translated">где <code class="docutils literal notranslate"><span class="pre">/</span></code> и <code class="docutils literal notranslate"><span class="pre">*</span></code> являются необязательными. Если они используются, эти символы указывают тип параметров — по тому, как аргументы могут передаваться функции: только позиционно, позиционно или по имени, либо только по имени. Именованные параметры также называют параметрами, передаваемыми по ключу.</p>
+<section id="positional-or-keyword-arguments">
+<h4 class="translated"><span class="section-number">4.9.3.1. </span>Позиционные или именованные аргументы<a class="headerlink" href="#positional-or-keyword-arguments" title="Ссылка на этот заголовок">¶</a></h4>
+<p class="translated">Если <code class="docutils literal notranslate"><span class="pre">/</span></code> и <code class="docutils literal notranslate"><span class="pre">*</span></code> отсутствуют в определении функции, аргументы можно передавать как по позиции, так и по имени.</p>
+</section>
+<section id="positional-only-parameters">
+<h4 class="translated"><span class="section-number">4.9.3.2. </span>Только позиционные параметры<a class="headerlink" href="#positional-only-parameters" title="Ссылка на этот заголовок">¶</a></h4>
+<p class="translated">Можно подробнее рассмотреть этот механизм: некоторые параметры можно пометить как только позиционные. Если параметр только позиционный, порядок его передачи имеет значение, и его нельзя передать как именованный аргумент. Такие параметры указываются в определении функции перед символом <code class="docutils literal notranslate"><span class="pre">/</span></code> (слеш). Символ <code class="docutils literal notranslate"><span class="pre">/</span></code> логически отделяет только позиционные параметры от остальных. Если в определении функции нет <code class="docutils literal notranslate"><span class="pre">/</span></code>, значит, только позиционных параметров нет.</p>
+<p class="translated">Параметры, следующие за <code class="docutils literal notranslate"><span class="pre">/</span></code>, могут быть <em>позиционными или именованными</em> или <em>только именованными</em>.</p>
+</section>
+<section id="keyword-only-arguments">
+<h4 class="translated"><span class="section-number">4.9.3.3. </span>Только именованные аргументы<a class="headerlink" href="#keyword-only-arguments" title="Ссылка на этот заголовок">¶</a></h4>
+<p class="translated">Чтобы пометить параметры как <em>только именованные</em> — то есть такие, которые должны передаваться только по ключевому слову, — поставьте <code class="docutils literal notranslate"><span class="pre">*</span></code> в списке параметров прямо перед первым таким параметром.</p>
+</section>
+<section id="function-examples">
+<h4 class="translated"><span class="section-number">4.9.3.4. </span>Примеры функций<a class="headerlink" href="#function-examples" title="Ссылка на этот заголовок">¶</a></h4>
+<p class="translated">Рассмотрим следующие примеры определений функций, обращая пристальное внимание на маркеры <code class="docutils literal notranslate"><span class="pre">/</span></code> и <code class="docutils literal notranslate"><span class="pre">*</span></code>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">standard_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">pos_only_arg</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">kwd_only_arg</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">arg</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">combined_example</span><span class="p">(</span><span class="n">pos_only</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">standard</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">kwd_only</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">pos_only</span><span class="p">,</span> <span class="n">standard</span><span class="p">,</span> <span class="n">kwd_only</span><span class="p">)</span>
+</pre></div>
+</div>
+<p class="translated">Первое определение функции, <code class="docutils literal notranslate"><span class="pre">standard_arg</span></code>, наиболее знакомая форма, не накладывает никаких ограничений на способ вызова, аргументы могут передаваться по позиции или по имени:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">standard_arg</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">2</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">standard_arg</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">2</span>
+</pre></div>
+</div>
+<p class="translated">Вторая функция <code class="docutils literal notranslate"><span class="pre">pos_only_arg</span></code> ограничена использованием только позиционных параметров, поскольку в определении функции есть <code class="docutils literal notranslate"><span class="pre">/</span></code>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pos_only_arg</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">1</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos_only_arg</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'</span>
+</pre></div>
+</div>
+<p class="translated">Третья функция <code class="docutils literal notranslate"><span class="pre">kwd_only_arg</span></code> допускает только именованные аргументы, на что указывает символ <code class="docutils literal notranslate"><span class="pre">*</span></code> в её определении:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">kwd_only_arg</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">kwd_only_arg() takes 0 positional arguments but 1 was given</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kwd_only_arg</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+<p class="translated">И последняя функция использует все три соглашения о передаче аргументов в одном определении:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">combined_example() takes 2 positional arguments but 3 were given</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">kwd_only</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">1 2 3</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">kwd_only</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">1 2 3</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">combined_example</span><span class="p">(</span><span class="n">pos_only</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">kwd_only</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">combined_example() got some positional-only arguments passed as keyword arguments: 'pos_only'</span>
+</pre></div>
+</div>
+<p class="translated">Наконец, рассмотрим такое определение функции, где возникает возможный конфликт между позиционным параметром <code class="docutils literal notranslate"><span class="pre">name</span></code> и <code class="docutils literal notranslate"><span class="pre">**kwds</span></code>, в котором тоже есть ключ <code class="docutils literal notranslate"><span class="pre">name</span></code>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s1">'name'</span> <span class="ow">in</span> <span class="n">kwds</span>
+</pre></div>
+</div>
+<p class="translated">Нет ни одного варианта вызова, при котором функция вернёт <code class="docutils literal notranslate"><span class="pre">True</span></code>, потому что именованный аргумент <code class="docutils literal notranslate"><span class="pre">'name'</span></code> всегда будет привязан к первому параметру. Например:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">foo</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">foo() got multiple values for argument 'name'</span>
+<span class="gp">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p class="translated">Но если использовать <code class="docutils literal notranslate"><span class="pre">/</span></code> (только позиционные аргументы), это становится возможным, поскольку <code class="docutils literal notranslate"><span class="pre">name</span></code> можно передать как позиционный аргумент, а <code class="docutils literal notranslate"><span class="pre">'name'</span></code> — как ключ в именованных аргументах:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="s1">'name'</span> <span class="ow">in</span> <span class="n">kwds</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">foo</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p class="translated">Другими словами, имена параметров, принимаемых только позиционно могут использоваться в <code class="docutils literal notranslate"><span class="pre">**kwds</span></code> без двусмысленности.</p>
+</section>
+<section id="recap">
+<h4 class="translated"><span class="section-number">4.9.3.5. </span>Краткое повторение<a class="headerlink" href="#recap" title="Ссылка на этот заголовок">¶</a></h4>
+<p class="translated">Набор параметров, которые стоит использовать в определении функции, зависит от её назначения:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">pos1</span><span class="p">,</span> <span class="n">pos2</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">pos_or_kwd</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">kwd1</span><span class="p">,</span> <span class="n">kwd2</span><span class="p">):</span>
+</pre></div>
+</div>
+<p class="translated">В качестве руководства:</p>
+<ul class="simple">
+<li><p class="translated">Используйте только позиционный параметры, если вы хотите, чтобы имена параметров были недоступны пользователю. Это полезно, когда имена параметров не имеют реального значения, если вы хотите обеспечить соблюдение порядка аргументов при вызове функции или если вам нужно принимать часть аргументов как позиционные, а часть — как произвольные именованные.</p></li>
+<li><p class="translated">Используйте только именованные параметры, когда имена имеют значение, а определение функции более понятно, если имена указаны явно, или если вы хотите, чтобы пользователи не полагались на порядок передаваемых аргументов.</p></li>
+<li><p class="translated">Для API используйте только позиционные параметры, чтобы предотвратить несовместимые изменения API, если имя параметра будет изменено в будущем.</p></li>
+</ul>
+</section>
+</section>
+<section id="arbitrary-argument-lists">
+<span id="tut-arbitraryargs"></span><h3 class="translated"><span class="section-number">4.9.4. </span>Произвольные списки аргументов<a class="headerlink" href="#arbitrary-argument-lists" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated" id="index-3">Наконец, самый редко используемый вариант — указать, что функция может быть вызвана с произвольным числом аргументов. Эти аргументы будут собраны в кортеж (см. <a class="reference internal" href="datastructures.html#tut-tuples"><span class="std std-ref">Кортежи и последовательности</span></a>). Перед переменным числом аргументов могут встречаться ноль или более обычных аргументов.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">write_multiple_items</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">separator</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">separator</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+</pre></div>
+</div>
+<p class="translated">Обычно такие <em>вариативные</em> аргументы стоят последними в списке формальных параметров, потому что они собирают все оставшиеся аргументы, переданные функции. Любые формальные параметры, расположенные после параметра <code class="docutils literal notranslate"><span class="pre">*args</span></code>, являются только именованными — их можно передавать только по ключу, а не как позиционные.</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">concat</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"/"</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">concat</span><span class="p">(</span><span class="s2">"земля"</span><span class="p">,</span> <span class="s2">"марс"</span><span class="p">,</span> <span class="s2">"венера"</span><span class="p">)</span>
+<span class="go">'земля/марс/венера'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">concat</span><span class="p">(</span><span class="s2">"земля"</span><span class="p">,</span> <span class="s2">"марс"</span><span class="p">,</span> <span class="s2">"венера"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"."</span><span class="p">)</span>
+<span class="go">'земля.марс.венера'</span>
+</pre></div>
+</div>
+</section>
+<section id="unpacking-argument-lists">
+<span id="tut-unpacking-arguments"></span><h3 class="translated"><span class="section-number">4.9.5. </span>Распаковка списков аргументов<a class="headerlink" href="#unpacking-argument-lists" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Обратная ситуация возникает, когда аргументы уже находятся в списке или кортеже, но их необходимо распаковать для вызова функции, требующей отдельных позиционных аргументов. Например, встроенная функция <a class="reference internal" href="../library/stdtypes.html#range" title="range"><code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a> ожидает отдельные аргументы <em>start</em> и <em>stop</em>. Если они недоступны отдельно, напишите вызов функции с оператором <code class="docutils literal notranslate"><span class="pre">*</span></code>, чтобы распаковать аргументы из списка или кортежа:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>            <span class="c1"># обычный вызов с отдельными аргументами</span>
+<span class="go">[3, 4, 5]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">))</span>            <span class="c1"># вызов с распаковкой аргументов из списка</span>
+<span class="go">[3, 4, 5]</span>
+</pre></div>
+</div>
+<p class="translated" id="index-4">Точно также словари могут передавать именованные аргументы с помощью оператора <code class="docutils literal notranslate"><span class="pre">**</span></code>:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">parrot</span><span class="p">(</span><span class="n">voltage</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s1">'жёсткий'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'вжух'</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"-- Этот попугай бы не"</span><span class="p">,</span> <span class="n">action</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"если бы вы пропустили"</span><span class="p">,</span> <span class="n">voltage</span><span class="p">,</span> <span class="s2">"вольт через него."</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Он"</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="s2">"!"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"voltage"</span><span class="p">:</span> <span class="s2">"четыре миллиона"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">:</span> <span class="s2">"совсем окочурился"</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">:</span> <span class="s2">"ВЖУХ"</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parrot</span><span class="p">(</span><span class="o">**</span><span class="n">d</span><span class="p">)</span>
+<span class="go">-- Этот попугай бы не ВЖУХ если бы вы пропустили четыре миллиона вольт через него. Он совсем окочурился !</span>
+</pre></div>
+</div>
+</section>
+<section id="lambda-expressions">
+<span id="tut-lambda"></span><h3 class="translated"><span class="section-number">4.9.6. </span>Лямбда-выражения<a class="headerlink" href="#lambda-expressions" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated">Небольшие анонимные функции можно создавать с помощью ключевого слова <a class="reference internal" href="../reference/expressions.html#lambda"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">lambda</span></code></a>. Эта функция возвращает сумму двух своих аргументов: <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">a,</span> <span class="pre">b:</span> <span class="pre">a+b</span></code>. Лямбда-функции можно использовать везде, где требуются объекты-функции. Синтаксически они ограничены одним выражением. Семантически они являются просто синтаксическим сахаром для обычного определения функции. Как и определения вложенных функций, лямбда-функции могут ссылаться на переменные из внешней области видимости:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">make_incrementor</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">+</span> <span class="n">n</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">make_incrementor</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">42</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">43</span>
+</pre></div>
+</div>
+<p class="untranslated">The above example uses a lambda expression to return a function.  Another use
+is to pass a small function as an argument:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'one'</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'two'</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s1">'three'</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s1">'four'</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pairs</span>
+<span class="go">[(4, 'four'), (1, 'one'), (3, 'three'), (2, 'two')]</span>
+</pre></div>
+</div>
+</section>
+<section id="documentation-strings">
+<span id="tut-docstrings"></span><h3 class="translated"><span class="section-number">4.9.7. </span>Строки документации<a class="headerlink" href="#documentation-strings" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated" id="index-5">Вот некоторые соглашения о содержании и формате строк документации.</p>
+<p class="translated">Первая строка всегда должна представлять собой краткое и лаконичное изложение назначения объекта. Для краткости не следует явно указывать имя или тип объекта, поскольку они доступны другими способами (за исключением случаев, когда имя является глаголом, описывающим работу функции). Эта строка должна начинаться с заглавной буквы и заканчиваться точкой.</p>
+<p class="translated">Если в строке документации больше строк, вторая строка должна быть пустой, визуально отделяя краткое изложение от остального описания. Следующие строки должны представлять собой один или несколько абзацев, описывающих соглашения о вызове объекта, его побочные эффекты и т. д.</p>
+<p class="untranslated">The Python parser does not strip indentation from multi-line string literals in
+Python, so tools that process documentation have to strip indentation if
+desired.  This is done using the following convention. The first non-blank line
+<em>after</em> the first line of the string determines the amount of indentation for
+the entire documentation string.  (We can’t use the first line since it is
+generally adjacent to the string’s opening quotes so its indentation is not
+apparent in the string literal.)  Whitespace «equivalent» to this indentation is
+then stripped from the start of all lines of the string.  Lines that are
+indented less should not occur, but if they occur all their leading whitespace
+should be stripped.  Equivalence of whitespace should be tested after expansion
+of tabs (to 8 spaces, normally).</p>
+<p class="translated">Вот пример многострочной строки документации:</p>
+<div class="untranslated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">my_function</span><span class="p">():</span>
+<span class="gp">... </span><span class="w">    </span><span class="sd">"""Do nothing, but document it.</span>
+<span class="gp">...</span>
+<span class="gp">... </span><span class="sd">    No, really, it doesn't do anything.</span>
+<span class="gp">... </span><span class="sd">    """</span>
+<span class="gp">... </span>    <span class="k">pass</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">my_function</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+<span class="go">Do nothing, but document it.</span>
+
+<span class="go">    No, really, it doesn't do anything.</span>
+</pre></div>
+</div>
+</section>
+<section id="function-annotations">
+<span id="tut-annotations"></span><h3 class="translated"><span class="section-number">4.9.8. </span>Аннотации функций<a class="headerlink" href="#function-annotations" title="Ссылка на этот заголовок">¶</a></h3>
+<p class="translated" id="index-6"><a class="reference internal" href="../reference/compound_stmts.html#function"><span class="std std-ref">Аннотации функций</span></a> — это полностью необязательные метаданные о типах, используемых в определяемых пользователем функциях (дополнительную информацию см. в <span class="target" id="index-16"></span><a class="pep reference external" href="https://peps.python.org/pep-3107/"><strong>PEP 3107</strong></a> и <span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>).</p>
+<p class="untranslated"><a class="reference internal" href="../glossary.html#term-function-annotation"><span class="xref std std-term">Annotations</span></a> are stored in the <code class="xref py py-attr docutils literal notranslate"><span class="pre">__annotations__</span></code>
+attribute of the function as a dictionary and have no effect on any other part of the
+function.  Parameter annotations are defined by a colon after the parameter name, followed
+by an expression evaluating to the value of the annotation.  Return annotations are
+defined by a literal <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>, followed by an expression, between the parameter
+list and the colon denoting the end of the <a class="reference internal" href="../reference/compound_stmts.html#def"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">def</span></code></a> statement.  The
+following example has a required argument, an optional argument, and the return
+value annotated:</p>
+<div class="translated highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">ham</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">eggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'яйца'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Аннотации:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="vm">__annotations__</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Аргументы:"</span><span class="p">,</span> <span class="n">ham</span><span class="p">,</span> <span class="n">eggs</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">ham</span> <span class="o">+</span> <span class="s1">' и '</span> <span class="o">+</span> <span class="n">eggs</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">f</span><span class="p">(</span><span class="s1">'спам'</span><span class="p">)</span>
+<span class="go">Аннотации: {'ham': &lt;class 'str'&gt;, 'return': &lt;class 'str'&gt;, 'eggs': &lt;class 'str'&gt;}</span>
+<span class="go">Аргументы: спам яйца</span>
+<span class="go">'спам и яйца'</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="intermezzo-coding-style">
+<span id="tut-codingstyle"></span><h2 class="translated"><span class="section-number">4.10. </span>Отступление: стиль написания программ<a class="headerlink" href="#intermezzo-coding-style" title="Ссылка на этот заголовок">¶</a></h2>
+<p class="untranslated" id="index-9">Now that you are about to write longer, more complex pieces of Python, it is a
+good time to talk about <em>coding style</em>.  Most languages can be written (or more
+concise, <em>formatted</em>) in different styles; some are more readable than others.
+Making it easy for others to read your code is always a good idea, and adopting
+a nice coding style helps tremendously for that.</p>
+<p class="translated">Для Python <span class="target" id="index-18"></span><a class="pep reference external" href="https://peps.python.org/pep-0008/"><strong>PEP 8</strong></a> стал руководством по стилю, которого придерживается большинство проектов; он способствует очень читабельному и приятному для глаз стилю кодирования. Каждый разработчик Python должен когда-нибудь прочитать его. Ниже приведены самые важные моменты:</p>
+<ul>
+<li><p class="translated">Используйте отступы в 4 пробела и не используйте табуляцию.</p>
+<p class="translated">4 пробела — хороший компромисс между небольшим отступом (позволяет увеличить глубину вложенности) и большим отступом (облегчает чтение). Табуляция вносит путаницу, поэтому её лучше не использовать.</p>
+</li>
+<li><p class="translated">Переносите строки так, чтобы они не превышали 79 символов.</p>
+<p class="translated">Это помогает пользователям с небольшими дисплеями и позволяет размещать несколько файлов кода рядом на больших дисплеях.</p>
+</li>
+<li><p class="translated">Используйте пустые строки для разделения функций и классов, а также более крупных блоков кода внутри функций.</p></li>
+<li><p class="translated">По возможности пишите комментарии в отдельных строках.</p></li>
+<li><p class="translated">Используйте строки документации.</p></li>
+<li><p class="translated">Используйте пробелы вокруг операторов и после запятых, но не отделяйте ими непосредственно скобки: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">f(1,</span> <span class="pre">2)</span> <span class="pre">+</span> <span class="pre">g(3,</span> <span class="pre">4)</span></code>.</p></li>
+<li><p class="translated">Называйте свои классы и функции единообразно; соглашение заключается в использовании <code class="docutils literal notranslate"><span class="pre">UpperCamelCase</span></code> для классов и <code class="docutils literal notranslate"><span class="pre">lowercase_with_underscores</span></code> — для функций и методов. Всегда используйте <code class="docutils literal notranslate"><span class="pre">self</span></code> в качестве имени первого аргумента метода (подробнее о классах и методах см. <a class="reference internal" href="classes.html#tut-firstclasses"><span class="std std-ref">Первый взгляд на классы</span></a>).</p></li>
+<li><p class="translated">Не используйте нестандартные кодировки, если ваш код предназначен для использования в международной среде. Значения по умолчанию для Python — UTF-8 или даже обычный ASCII — подходят лучше всего.</p></li>
+<li><p class="translated">Аналогично, не используйте в идентификаторах символы, отличные от ASCII, если есть лишь малейшая вероятность того, что люди, говорящие на другом языке, будут читать или поддерживать код.</p></li>
+</ul>
+<p class="translated rubric">Примечания</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p class="translated">Точнее было бы назвать это <em>передачей по ссылке на объект</em>, поскольку если передаётся изменяемый объект, вызывающая сторона увидит все изменения, которые делает функция (например, вставку элементов в список).</p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="../contents.html">Оглавление</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">4. Больше инструментов управления потоком выполнения программы</a><ul>
+<li><a class="reference internal" href="#if-statements">4.1. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">if</span></code></a></li>
+<li><a class="reference internal" href="#for-statements">4.2. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a></li>
+<li><a class="reference internal" href="#the-range-function">4.3. Функция <code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li><a class="reference internal" href="#break-and-continue-statements">4.4. Инструкции <code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code> и <code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code></a></li>
+<li><a class="reference internal" href="#else-clauses-on-loops">4.5. <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code> ветви в циклах</a></li>
+<li><a class="reference internal" href="#pass-statements">4.6. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code></a></li>
+<li><a class="reference internal" href="#match-statements">4.7. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">match</span></code></a></li>
+<li><a class="reference internal" href="#defining-functions">4.8. Определение функций</a></li>
+<li><a class="reference internal" href="#more-on-defining-functions">4.9. Подробнее об определении функций</a><ul>
+<li><a class="reference internal" href="#default-argument-values">4.9.1. Значения аргументов по умолчанию</a></li>
+<li><a class="reference internal" href="#keyword-arguments">4.9.2. Именованные аргументы</a></li>
+<li><a class="reference internal" href="#special-parameters">4.9.3. Специальные параметры</a><ul>
+<li><a class="reference internal" href="#positional-or-keyword-arguments">4.9.3.1. Позиционные или именованные аргументы</a></li>
+<li><a class="reference internal" href="#positional-only-parameters">4.9.3.2. Только позиционные параметры</a></li>
+<li><a class="reference internal" href="#keyword-only-arguments">4.9.3.3. Только именованные аргументы</a></li>
+<li><a class="reference internal" href="#function-examples">4.9.3.4. Примеры функций</a></li>
+<li><a class="reference internal" href="#recap">4.9.3.5. Краткое повторение</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#arbitrary-argument-lists">4.9.4. Произвольные списки аргументов</a></li>
+<li><a class="reference internal" href="#unpacking-argument-lists">4.9.5. Распаковка списков аргументов</a></li>
+<li><a class="reference internal" href="#lambda-expressions">4.9.6. Лямбда-выражения</a></li>
+<li><a class="reference internal" href="#documentation-strings">4.9.7. Строки документации</a></li>
+<li><a class="reference internal" href="#function-annotations">4.9.8. Аннотации функций</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#intermezzo-coding-style">4.10. Отступление: стиль написания программ</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Предыдущий раздел</h4>
+    <p class="topless"><a href="introduction.html"
+                          title="предыдущая глава"><span class="section-number">3. </span>Неформальное введение в Python</a></p>
+  </div>
+  <div>
+    <h4>Следующий раздел</h4>
+    <p class="topless"><a href="datastructures.html"
+                          title="следующая глава"><span class="section-number">5. </span>Структуры данных</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Эта страница</h3>
+    <ul class="this-page-menu">
+      <li><a href="../bugs.html">Report a Bug</a></li>
+      <li>
+        <a href="https://github.com/python/cpython/blob/main/Doc/tutorial/controlflow.rst"
+            rel="nofollow">Исходный текст
+        </a>
+      </li>
+    </ul>
+  </div>
+        </div>
+<div id="sidebarbutton" title="Свернуть боковую панель">
+<span>«</span>
+</div>
+
+      </div>
+      <div class="clearer"></div>
+    </div>  
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Навигация</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Алфавитный указатель"
+             >указатель</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Содержание модулей Python"
+             >модули</a> |</li>
+        <li class="right" >
+          <a href="datastructures.html" title="5. Структуры данных"
+             >вперёд</a> |</li>
+        <li class="right" >
+          <a href="introduction.html" title="3. Неформальное введение в Python"
+             >назад</a> |</li>
+
+          <li class="root-icon"><img src="../_static/py.svg" alt="Python logo" style="vertical-align: middle; margin-top: -1px"></li>
+          <li><a href="https://www.python.org/">Python</a> &#187;</li>
+          <li class="switchers">
+            <div class="language_switcher_placeholder"></div>
+            <div class="version_switcher_placeholder"></div>
+          </li>
+          <li>
+              
+          </li>
+    <li id="cpython-language-and-version">
+      <a href="../index.html">3.12.16 Documentation</a> &#187;
+    </li>
+
+          <li class="nav-item nav-item-1"><a href="index.html" >Руководство по Python</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href=""><span class="section-number">4. </span>Больше инструментов управления потоком выполнения программы</a></li>
+                <li class="right">
+                    
+
+    <div class="inline-search" role="search">
+        <form class="inline-search" action="../search.html" method="get">
+          <input placeholder="Быстрый поиск" aria-label="Быстрый поиск" type="search" name="q" id="search-box">
+          <input type="submit" value="Поиск">
+        </form>
+    </div>
+                     |
+                </li>
+            <li class="right">
+<label class="theme-selector-label">
+    Тема
+    <select class="theme-selector" oninput="activateTheme(this.value)">
+        <option value="auto" selected>Авто</option>
+        <option value="light">Свет</option>
+        <option value="dark">Темный</option>
+    </select>
+</label> |</li>
+            
+      </ul>
+    </div>  
+    <div class="footer">
+    &copy; <a href="../copyright.html">Авторское право</a> 2001-2026, Python Software Foundation.
+    <br>
+    Эта страница лицензирована в соответствии с лицензией Python Software Foundation версии 2.
+    <br>
+    Примеры, рецепты и другой код в документации дополнительно лицензируются по лицензии Zero Clause BSD.
+    <br>
+    
+      Подробнее см. в разделе <a href="/license.html">История и лицензия</a>.<br>
+    
+    
+    <br>
+
+    Python Software Foundation — некоммерческая организация.
+<a href="https://www.python.org/psf/donations/">Пожалуйста, сделайте пожертвование.</a>
+<br>
+    <br>
+      Последнее обновление нояб. 30, 2026 (11:42 UTC).
+    
+      <a href="/bugs.html">Нашли ошибку</a>?
+    
+    <br>
+
+    Создано с помощью <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+
+  </body>
+</html>

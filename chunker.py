@@ -11,15 +11,15 @@ CHUNK_OVERLAP = 150
 
 def extract_sections(text):
     """Разбивает текст на секции по заголовкам (например, '9.2. Области видимости')"""
-    # Ищем строки, которые начинаются с цифры и точки
-    header_pattern = re.compile(r"^(\d+(\.\d+)*\.?\s+[^\n]+)$", re.MULTILINE)
+    # Заголовок: начинается с цифры, содержит точку, пробел и хотя бы 3 буквы
+    # (?<!>>>) гарантирует, что это не строка из кода
+    header_pattern = re.compile(r"^(?<!>>>)(\d+(\.\d+)*\.?\s+[А-Яа-яA-Za-z][^\n]{2,})$", re.MULTILINE)
     
     sections = []
     last_pos = 0
     current_header = "Введение"
     
     for match in header_pattern.finditer(text):
-        # Сохраняем предыдущую секцию
         if match.start() > last_pos:
             section_text = text[last_pos:match.start()].strip()
             if section_text:
@@ -28,7 +28,6 @@ def extract_sections(text):
         current_header = match.group(1).strip()
         last_pos = match.start()
         
-    # Добавляем последнюю секцию
     if last_pos < len(text):
         sections.append({"header": current_header, "text": text[last_pos:].strip()})
         

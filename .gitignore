@@ -1,7 +1,8 @@
 # Данные и базы (они большие и их можно пересоздать скриптами)
-data/processed/
 data/chroma_db/
-*.json
+data/processed/
+data/chunks.json
+.DS_Store
 
 # Python
 __pycache__/
