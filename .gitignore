@@ -1,0 +1,18 @@
+# Данные и базы (они большие и их можно пересоздать скриптами)
+data/processed/
+data/chroma_db/
+*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Mac OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
