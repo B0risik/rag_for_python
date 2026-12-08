@@ -17,31 +17,43 @@ def get_model():
         )
     return TextEmbedding(model_name=MODEL_NAME)
 
-def reciprocal_rank_fusion(dense_results, bm25_results, k=60):
+def reciprocal_rank_fusion(dense_ids, dense_headers, bm25_indices, chunks, k=60, top_k=3):
     """
-    Объединяет результаты двух поисковиков.
-    dense_results: список метаданных из ChromaDB
-    bm25_results: список индексов из BM25
-    k: константа сглаживания (обычно 60)
+    Объединяет результаты двух поисковиков с помощью RRF.
+    Возвращает список из top_k уникальных ЗАГОЛОВКОВ разделов.
     """
     scores = {}
+    doc_headers = {} # Словарь для связи ID чанка с его заголовком
     
-    for rank, meta in enumerate(dense_results):
-        # Используем заголовок как уникальный идентификатор
-        doc_id = meta['header'] 
-        # Формула RRF: 1 / (rank + k). rank начинается с 1
-        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (rank + 1 + k)
+    # 1. Обрабатываем результаты Dense (ChromaDB)
+    for rank, (chunk_id, header) in enumerate(zip(dense_ids, dense_headers)):
+        scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (rank + 1 + k)
+        doc_headers[chunk_id] = header
         
-    # Нам нужны заголовки чанков по их индексам, поэтому передадим chunks
-    for rank, idx in enumerate(bm25_results):
-        doc_id = chunks[idx]['header']
-        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (rank + 1 + k)
+    # 2. Обрабатываем результаты BM25 (индексы из chunks)
+    for rank, idx in enumerate(bm25_indices):
+        chunk_id = str(idx) 
+        header = chunks[idx]['header']
+        scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (rank + 1 + k)
+        doc_headers[chunk_id] = header
         
-    sorted_docs = sorted(scores.items(), key=lambda x: x[1], reverse=True)
-    return [doc_id for doc_id, score in sorted_docs[:3]]
+    # 3. Сортируем чанки по RRF-баллу
+    sorted_chunks = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    
+    final_headers = []
+    seen_headers = set()
+    
+    for chunk_id, _ in sorted_chunks:
+        header = doc_headers[chunk_id]
+        if header not in seen_headers:
+            final_headers.append(header)
+            seen_headers.add(header)
+        if len(final_headers) == top_k:
+            break
+            
+    return final_headers
 
 def main():
-    global chunks # Делаем глобальным, чтобы использовать в RRF функции
     with open(GOLDEN_SET, "r", encoding="utf-8") as f:
         golden = json.load(f)
         
@@ -52,6 +64,10 @@ def main():
     client = chromadb.PersistentClient(path=DB_DIR)
     collection = client.get_collection("python_docs")
     
+    # Создаем словарь для быстрого поиска заголовка по ID чанка
+    # (На случай, если ID в базе не совпадают с индексами в chunks.json)
+    chunk_header_map = {str(i): c["header"] for i, c in enumerate(chunks)}
+    
     bm25 = BM25Okapi([c["text"].lower().split() for c in chunks])
     
     hits = 0
@@ -60,26 +76,29 @@ def main():
     print(f"Оценка Fusion (RRF) на {total} вопросах (Recall@3)...\n")
     
     for item in golden:
+        #Dense
         query_text = f"query: {item['question']}"
         query_emb = list(model.embed([query_text]))[0].tolist()
-        # Берем топ-20 для слияния (чтобы было из чего выбирать)
         dense_res = collection.query(query_embeddings=[query_emb], n_results=20)
-        dense_metas = dense_res['metadatas'][0]
         
-        # 2. BM25
+        dense_ids = dense_res['ids'][0]
+        dense_headers = [meta['header'] for meta in dense_res['metadatas'][0]]
+        
+        #  BM25
         tokenized_query = item['question'].lower().split()
-        # Берем топ-20 для слияния
         bm25_top_indices = bm25.get_top_n(tokenized_query, range(len(chunks)), n=20)
         
-        # 3. Fusion
-        final_top3_headers = reciprocal_rank_fusion(dense_metas, bm25_top_indices)
+        # Fusion (получаем 3 уникальных заголовка)
+        final_top3_headers = reciprocal_rank_fusion(
+            dense_ids, dense_headers, bm25_top_indices, chunks
+        )
         
-        # 4. Проверка (только на итоговых 3!)
         found = False
-        expected_prefix = item['expected_header'][:4].lower()
+        expected = item['expected_header'].lower()
         
         for header in final_top3_headers:
-            if expected_prefix in header.lower():
+            # Проверяем, что ожидаемый заголовок содержится в найденном
+            if expected in header.lower():
                 found = True
                 break
                 
