@@ -27,7 +27,7 @@
   {
     "id": "q06",
     "question": "Как создать свой модуль в Python?",
-    "expected_header": "6.1. Подробнее о модулях"
+    "expected_header": "6. Модули"
   },
   {
     "id": "q07",
@@ -37,7 +37,7 @@
   {
     "id": "q08",
     "question": "Что делает оператор with?",
-    "expected_header": "7.2. Reading and Writing Files"
+    "expected_header": "8.8. Предопределённые действие по очистке"
   },
   {
     "id": "q09",
@@ -52,12 +52,12 @@
   {
     "id": "q11",
     "question": "Какие основные правила именования переменных в PEP 8?",
-    "expected_header": "PEP 8"
+    "expected_header": "Type Variable Names"
   },
   {
     "id": "q12",
     "question": "Что такое аргументы по умолчанию и в чем их опасность?",
-    "expected_header": "4.9.5. Распаковка списков аргументов"
+    "expected_header": "4.9.1. Значения аргументов по умолчанию"
   },
   {
     "id": "q13",

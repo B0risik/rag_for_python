@@ -10,26 +10,46 @@ CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 
 def extract_sections(text):
-    """Разбивает текст на секции по заголовкам (например, '9.2. Области видимости')"""
-    # Заголовок: начинается с цифры, содержит точку, пробел и хотя бы 3 буквы
-    # (?<!>>>) гарантирует, что это не строка из кода
-    header_pattern = re.compile(r"^(?<!>>>)(\d+(\.\d+)*\.?\s+[А-Яа-яA-Za-z][^\n]{2,})$", re.MULTILINE)
+    """Разбивает текст на секции по заголовкам."""
+    # Паттерн 1: Обычные заголовки с цифрами (для Python Tutorial)
+    header_pattern = re.compile(r"^(\d+(\.\d+)*\.?\s+[А-Яа-яA-Za-z][^\n]{2,})$", re.MULTILINE)
+    
+    # Паттерн 2: Заголовки из RST ( маркер '### ')
+    rst_header_pattern = re.compile(r"^###\s+(.+)$", re.MULTILINE)
     
     sections = []
+    
+    # Так как регулярки разные, сделаем хитрый трюк: сначала найдем все совпадения в тексте, сохраним их позиции.
+    
+    matches = []
+    for m in header_pattern.finditer(text):
+        matches.append((m.start(), m.group(1).strip()))
+    for m in rst_header_pattern.finditer(text):
+        matches.append((m.start(), m.group(1).strip()))
+        
+    # Сортируем по позиции в тексте
+    matches.sort(key=lambda x: x[0])
+    
     last_pos = 0
     current_header = "Введение"
     
-    for match in header_pattern.finditer(text):
-        if match.start() > last_pos:
-            section_text = text[last_pos:match.start()].strip()
+    for pos, header in matches:
+        if pos > last_pos:
+            section_text = text[last_pos:pos].strip()
             if section_text:
-                sections.append({"header": current_header, "text": section_text})
+                # Убираем маркер '### ', если он попал в текст
+                section_text = re.sub(r"^###\s+.*$", "", section_text, flags=re.MULTILINE).strip()
+                if section_text:
+                    sections.append({"header": current_header, "text": section_text})
         
-        current_header = match.group(1).strip()
-        last_pos = match.start()
-        
+        current_header = header
+        last_pos = pos
+
     if last_pos < len(text):
-        sections.append({"header": current_header, "text": text[last_pos:].strip()})
+        section_text = text[last_pos:].strip()
+        section_text = re.sub(r"^###\s+.*$", "", section_text, flags=re.MULTILINE).strip()
+        if section_text:
+            sections.append({"header": current_header, "text": section_text})
         
     return sections
 

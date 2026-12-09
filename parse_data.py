@@ -5,22 +5,27 @@ from docutils.core import publish_string
 DATA_DIR = "data"
 OUTPUT_DIR = "data/processed"
 
-def format_html_to_text(soup):
+def format_html_to_text(soup, is_rst=False):
     """Вспомогательная функция для правильного извлечения текста из HTML."""
     
+    # Если это RST (PEP 8), мы ищем заголовки в тегах h1, h2, h3 и заменяем их на спец-маркеры
+    if is_rst:
+        for h_tag in soup.find_all(['h1', 'h2', 'h3', 'h4']):
+            header_text = h_tag.get_text().strip()
+            # Заменяем тег заголовка на строку с маркером '### '
+            h_tag.replace_with(f"\n### {header_text}\n")
+
     # 1. Обрабатываем блоки кода
     for pre in soup.find_all("pre"):
         code_text = pre.get_text()
         pre.replace_with(f"\n[CODE_START]\n{code_text}\n[CODE_END]\n")
 
-    # 2. Обрабатываем блочные элементы: добавляем перенос строки ДО и ПОСЛЕ них
-    # Это избавит от необходимости использовать separator="\n" для всего текста
-    for block in soup.find_all(["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "tr"]):
+    # 2. Обрабатываем блочные элементы
+    for block in soup.find_all(["p", "div", "li", "tr"]): # Убрали h1-h6, так как для RST мы их уже обработали
         block.insert_before("\n")
         block.insert_after("\n")
         
-    # 3. Извлекаем текст БЕЗ жесткого разделителя.
-    # Теперь инлайн-теги (code, span) склеятся правильно.
+    # 3. Извлекаем текст
     text = soup.get_text(separator="")
     
     # 4. Чистим лишние пробелы и пустые строки
@@ -50,10 +55,12 @@ def parse_rst(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
         rst_content = f.read()
     
-    html_output = publish_string(rst_content, writer_name="html")
+    # Отключаем вывод системных ошибок docutils (ERROR/3, WARNING/2)
+    html_output = publish_string(rst_content, writer_name="html", settings_overrides={'report_level': 5})
     soup = BeautifulSoup(html_output, "html.parser")
     
-    return format_html_to_text(soup)
+    # Передаем is_rst=True, чтобы сработала логика с h1-h4
+    return format_html_to_text(soup, is_rst=True)
 
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)

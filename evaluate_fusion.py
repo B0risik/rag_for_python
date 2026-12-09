@@ -3,10 +3,17 @@ import chromadb
 from fastembed import TextEmbedding
 from fastembed.common.model_description import PoolingType, ModelSource
 from rank_bm25 import BM25Okapi
+import re
 
 DB_DIR = "data/chroma_db"
 MODEL_NAME = "intfloat/multilingual-e5-small"
 GOLDEN_SET = "eval/golden_set.json"
+
+def normalize_header(header):
+    """Убирает лишние пробелы и приводит к нижнему регистру для честного сравнения."""
+    if not header:
+        return ""
+    return re.sub(r'\s+', ' ', header.strip().lower())
 
 def get_model():
     supported = [m["model"] for m in TextEmbedding.list_supported_models()]
@@ -64,10 +71,6 @@ def main():
     client = chromadb.PersistentClient(path=DB_DIR)
     collection = client.get_collection("python_docs")
     
-    # Создаем словарь для быстрого поиска заголовка по ID чанка
-    # (На случай, если ID в базе не совпадают с индексами в chunks.json)
-    chunk_header_map = {str(i): c["header"] for i, c in enumerate(chunks)}
-    
     bm25 = BM25Okapi([c["text"].lower().split() for c in chunks])
     
     hits = 0
@@ -93,12 +96,11 @@ def main():
             dense_ids, dense_headers, bm25_top_indices, chunks
         )
         
+        expected_norm = normalize_header(item['expected_header'])
         found = False
-        expected = item['expected_header'].lower()
         
         for header in final_top3_headers:
-            # Проверяем, что ожидаемый заголовок содержится в найденном
-            if expected in header.lower():
+            if normalize_header(header) == expected_norm:
                 found = True
                 break
                 
