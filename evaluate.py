@@ -27,7 +27,7 @@ def main():
     hits = 0
     total = len(golden)
     
-    print(f"Оценка на {total} вопросах (Recall@3)...\n")
+    print(f"Оценка Baseline (Dense) на {total} вопросах (Recall@3)...\n")
     
     for item in golden:
         query_text = f"query: {item['question']}"
@@ -35,27 +35,27 @@ def main():
         
         results = collection.query(query_embeddings=[query_emb], n_results=3)
         
-        # Проверяем, попал ли ожидаемый заголовок в топ-3 (по префиксу)
         found = False
-        # Берем первые 4 символа (например, "9.2." или "4.9.")
-        expected_prefix = item['expected_header'][:4].lower()
+        expected = item['expected_header'].lower()
         
-        for meta in results['metadatas'][0]:
-            found_header = meta['header'].lower()
-            # Если ожидаемый префикс есть в найденном заголовке — засчитываем
-            if expected_prefix in found_header:
+        # Извлекаем все заголовки из топ-3 для отчета
+        found_headers = [m['header'] for m in results['metadatas'][0]]
+        
+        for header in found_headers:
+            # Используем ту же логику, что и в evaluate_fusion.py
+            if expected in header.lower():
                 found = True
                 break
                 
         if found:
             hits += 1
-            print(f"{item['id']}: {item['question']}")
+            print(f"[OK] {item['id']}: {item['question']}")
         else:
-            print(f"{item['id']}: {item['question']} (Ожидался раздел: {item['expected_header']})")
-            print(f"     Найдено: {[m['header'] for m in results['metadatas'][0]]}")
+            print(f"[FAIL] {item['id']}: {item['question']} (Ожидался: {item['expected_header']})")
+            print(f"       Итоговый топ-3: {found_headers}")
             
     recall = hits / total * 100
-    print(f"\nИтог: Recall@3 = {hits}/{total} ({recall:.1f}%)")
+    print(f"\nИтог Baseline (Dense): Recall@3 = {hits}/{total} ({recall:.1f}%)")
 
 if __name__ == "__main__":
     main()
